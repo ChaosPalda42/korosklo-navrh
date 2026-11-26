@@ -172,3 +172,50 @@ nabídka patří zakázce.. To tam někde musí být vidět a k prokliku.."*
   pro každou nabídku i fakturu kontroluje proti datům, že odkaz na zakázku
   (a na doklad faktury) opravdu existuje, a že žádný nevede tam, kde nic není.
   Ověřeno i naopak — bez té kotvy brána zčervená.
+
+## 2026-11-26 — věci ze schůzky s klientkou
+
+Michael měl s klientkou schůzku (přepis `~/Downloads/Čtvrtek - 26.11.26 -
+10.56 - Chrome.md`, osobní záznam — ze stroje neodchází). Zapracované:
+
+- **Logo** v hlavičce je výrazně větší (manžel klientky ho měl za slabé);
+  po odrolování se zmenší, ať lišta nepřekáží. Lišta sama roste a klesá s ním.
+- **Úvodní animace loga** při prvním příchodu na web: logo se složí ze tří
+  skel a dopíše se jméno. Nic se neukládá — první příchod se pozná z referreru
+  a z typu navigace (`performance.getEntriesByType("navigation")`), takže
+  brána „nic se neukládá“ zůstává zelená. Respektuje `prefers-reduced-motion`
+  a končí `visibility:hidden` přes `animation-fill-mode`, takže vrstva zmizí
+  i kdyby JavaScript přestal fungovat.
+- **Recenze** píšou zákazníci přímo na webu, majitelka je schvaluje
+  v administraci. Výslovně **ne** z Googlu. Logika je kontrakt **C-010**
+  (`src/lib/recenze.mjs`): kontrola formuláře, průměr, histogram, výpis
+  na web, změna stavu, hledání. Stejný modul počítá pro veřejný web
+  i pro administraci — `web.js` je proto taky ES modul. V demu je
+  10 vymyšlených recenzí (7 na webu, 2 nové, 1 skrytá).
+- **Kontaktní formulář**: z detailu služby i realizace přijde druh práce
+  předvyplněný (`kontakt.html?druh=…`) a je u něj nápověda, že se dá změnit.
+- **Hledání v Textech na webu** v administraci — Michael ho na schůzce slíbil
+  („v ukázce to nemám, moje chyba“). Filtruje políčka i celé skupiny.
+- **SEO a GEO**: každá stránka má canonical a schema.org
+  `HomeAndConstructionBusiness` složený z `data/site.json` (adresa, otevírací
+  doba, působnost, katalog služeb, průměr z recenzí), detail služby `Service`,
+  stránka recenzí `ItemList` s recenzemi. Nově se staví `sitemap.xml`
+  a `llms.txt` — strojově čitelný souhrn webu pro jazykové modely, celý
+  z dat, žádný ručně psaný údaj. Jeden přepínač `UKAZKA` v `build.mjs` drží
+  ukázku mimo vyhledávače (noindex + `robots.txt`); na ostrém webu se
+  obrátí a do `robots.txt` přijde odkaz na sitemapu. Administrace zůstává
+  noindex vždycky. Brána `test_ukazka_se_neindexuje` to hlídá.
+- **Předávka** `data/demo/CO-JE-VYMYSLENE.md` doplněná o recenze (že jsou
+  vymyšlené a že se z Googlu nic netahá), o to, že administrace nepřidává
+  ani nemaže celé stránky, a o celou sekci k SEO/GEO. Brána dostala dvě
+  nová čísla (10 recenzí, 7 schválených) a kontrolu indexování.
+
+Před pushem proběhla kontrola, jestli se do nového obsahu nedostalo něco
+z přepisu: 180 kandidátů z přepisu proti 18 změněným souborům, na obrazovku
+jen čísla a cesty. Jména a místa v demo recenzích: 26 kusů, 0 shod s přepisem.
+Build 65 stránek, `uv run pytest -q` zelené (486 testů), nasazeno pushem
+na `main` (commit 88e6172).
+
+Otevřené: logo ještě neprošlo schválením klientky (má se na ně podívat před
+odsouhlasením vzhledu), přístupy na hosting klientka nedodala — bez nich se
+ostrá verze nasadit nedá. Termín **7. 12.**
