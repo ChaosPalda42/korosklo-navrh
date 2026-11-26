@@ -2,6 +2,7 @@
 
 import { h, odkaz, koren } from "../lib/cesty.mjs";
 import { podpisAutora } from "./podpis.mjs";
+import { podnik } from "./seo.mjs";
 
 export const MENU = [
   ["sluzby/index.html", "Služby"],
@@ -108,12 +109,28 @@ export function patka(ctx) {
 </footer>`;
 }
 
+/** Úvodní vrstva: logo se složí ze tří skel a dopíše se jméno.
+ *  Ukáže se jen tehdy, když skript v hlavě dokumentu nasadil data-uvod="ano";
+ *  jinak ji CSS vůbec nezobrazí a animace sama skončí stavem visibility:hidden,
+ *  takže web zůstane přístupný i kdyby JavaScript dál nefungoval. */
+export function uvodniAnimace(z) {
+  const dil = (c) => `<img class="uvod__dil uvod__dil--${c}" src="${z}assets/img/znacka-mala.webp" width="303" height="337" alt="">`;
+  return `<div class="uvod" data-uvod-vrstva aria-hidden="true">
+  <div class="uvod__logo">
+    <div class="uvod__znacka">${dil(1)}${dil(2)}${dil(3)}<span class="uvod__odlesk"></span></div>
+    <img class="uvod__slovo" src="${z}assets/img/slovo.svg" width="706" height="232" alt="">
+  </div>
+</div>`;
+}
+
 /** Celá stránka. */
-export function stranka(ctx, { titulek, popis, telo, trida = "", bezPruhu = false, obrazek = null }) {
+export function stranka(ctx, { titulek, popis, telo, trida = "", bezPruhu = false, obrazek = null, data = "" }) {
   const { stranka: s, site } = ctx;
   const z = koren(s);
   const plnyTitulek = titulek ? `${titulek} | ${site.znacka}` : `${site.znacka} — ${site.podtitul} v Plzni`;
   const og = obrazek ? `${site.web}/${obrazek}` : null;
+  /* Adresa stránky na ostrém webu — i v ukázce, ať je vidět, jak to bude. */
+  const adresa = `${site.web}/${s === "index.html" ? "" : s}`;
 
   return `<!doctype html>
 <html lang="cs">
@@ -132,10 +149,30 @@ export function stranka(ctx, { titulek, popis, telo, trida = "", bezPruhu = fals
 <meta property="og:title" content="${h(plnyTitulek)}">
 <meta property="og:description" content="${h(popis)}">
 <meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="${h(adresa)}">
 ${og ? `<meta property="og:image" content="${h(og)}">` : ""}
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${h(adresa)}">
+<meta name="robots" content="${ctx.ukazka ? "noindex, nofollow" : "index, follow"}">
+${podnik(ctx)}
+${data}
+<script>
+/* Úvodní animace loga se pustí jen při prvním příchodu na web. Nic se nikam
+   neukládá: poznáme to z referreru a z typu navigace. Atribut se nasazuje
+   už tady v hlavě, aby vrstva nenaskočila až po vykreslení stránky. */
+(function () {
+  try {
+    if (matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var n = performance.getEntriesByType("navigation")[0];
+    if (n && (n.type === "reload" || n.type === "back_forward")) return;
+    var r = document.referrer || "";
+    if (r && r.indexOf(location.origin + "/") === 0) return;
+    document.documentElement.dataset.uvod = "ano";
+  } catch (e) {}
+})();
+</script>
 </head>
 <body class="${trida}">
+${uvodniAnimace(z)}
 <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
 ${bezPruhu ? "" : pruhUkazky(ctx)}
 ${hlavicka(ctx)}
@@ -143,7 +180,7 @@ ${hlavicka(ctx)}
 ${telo}
 </main>
 ${patka(ctx)}
-<script src="${z}assets/web.js" defer></script>
+<script type="module" src="${z}assets/web.js"></script>
 </body>
 </html>
 `;

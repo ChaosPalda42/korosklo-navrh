@@ -22,6 +22,8 @@ const TAHY = {
   sklad: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
   faktury: '<path d="M5 3.5h14v17l-2.3-1.6-2.35 1.6-2.35-1.6L9.65 20.5 7.3 18.9 5 20.5z"/><path d="M8.5 8h7M8.5 12h7M8.5 15.5h4"/>',
 
+  recenze: '<path d="m12 3.75 2.6 5.3 5.9.85-4.25 4.15 1 5.85L12 17.15 6.75 19.9l1-5.85L3.5 9.9l5.9-.85Z"/>',
+
   fajfka: '<path d="m4.5 12.5 4.5 4.5 10-10.5"/>',
   sipka: '<path d="m9 5 7 7-7 7"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -68,6 +70,7 @@ export const NAVIGACE = [
     odkazy: [
       { kam: "administrace/nastenka.html", nazev: "Nástěnka", ikona: "nastenka" },
       { kam: "administrace/poptavky.html", nazev: "Poptávky", ikona: "poptavky", pocet: "novePoptavky" },
+      { kam: "administrace/recenze.html", nazev: "Recenze", ikona: "recenze", pocet: "noveRecenze" },
       { kam: "administrace/texty.html", nazev: "Texty na webu", ikona: "texty" },
       { kam: "administrace/realizace.html", nazev: "Realizace a fotky", ikona: "realizace" },
       { kam: "administrace/sluzby.html", nazev: "Služby", ikona: "sluzby" },
@@ -99,7 +102,7 @@ function panel(ctx) {
       return `<li><a href="${odkaz(stranka, o.kam)}"${tu ? ' aria-current="page"' : ""}>`
         + ikona(o.ikona, "boc__ikona")
         + `<span>${h(o.nazev)}</span>`
-        + (pocet ? `<b class="boc__pocet">${pocet}</b>` : "")
+        + (pocet ? `<b class="boc__pocet" data-pocet-v-menu="${h(o.pocet)}">${pocet}</b>` : "")
         + `</a></li>`;
     }).join("");
 

@@ -88,7 +88,7 @@ export function galerie(ctx, kody, popis) {
 }
 
 /** Výzva k poptávce na konci stránky. */
-export function vyzva(ctx, { nadpis = "Máte představu? Napište nám.", text = "Stačí přibližné rozměry a fotka místa. Ozveme se do dvou pracovních dnů s cenou i termínem.", kod = "29" } = {}) {
+export function vyzva(ctx, { nadpis = "Máte představu? Napište nám.", text = "Stačí přibližné rozměry a fotka místa. Ozveme se do dvou pracovních dnů s cenou i termínem.", kod = "29", cil = "kontakt.html" } = {}) {
   const s = ctx.stranka;
   return `
 <section class="sekce vyzva">
@@ -98,10 +98,33 @@ export function vyzva(ctx, { nadpis = "Máte představu? Napište nám.", text =
       <h2>${h(nadpis)}</h2>
       <p>${h(text)}</p>
       <div class="hero__akce">
-        <a class="tl tl--hlavni" href="${odkaz(s, "kontakt.html")}">Nezávazná poptávka</a>
+        <a class="tl tl--hlavni" href="${odkaz(s, cil)}">Nezávazná poptávka</a>
         <a class="tl tl--obrys" href="tel:+420602224735">+420 602 224 735</a>
       </div>
     </div>
   </div>
 </section>`;
+}
+
+/** Hvězdičkové hodnocení. Pro čtečku jedna věta, pro oko pět hvězd. */
+export function hvezdy(kolik, { velke = false } = {}) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(kolik) || 0)));
+  const kus = (i) => `<span class="hvezdy__kus${i <= n ? " je" : ""}" aria-hidden="true">★</span>`;
+  return `<span class="hvezdy${velke ? " hvezdy--velke" : ""}" role="img" aria-label="${n} z 5 hvězdiček">`
+    + [1, 2, 3, 4, 5].map(kus).join("") + `</span>`;
+}
+
+/** Karta jedné recenze. */
+export function kartaRecenze(r, sluzbyPodleId = {}) {
+  const sluzba = sluzbyPodleId[r.sluzba]?.nazev ?? "";
+  const kde = [r.mesto, sluzba].filter(Boolean).map((x) => h(x)).join(" · ");
+  return `
+<figure class="recenze tabule">
+  ${hvezdy(r.hodnoceni)}
+  <blockquote><p>${h(r.text)}</p></blockquote>
+  <figcaption>
+    <strong>${h(r.jmeno)}</strong>
+    ${kde ? `<span>${kde}</span>` : ""}
+  </figcaption>
+</figure>`;
 }

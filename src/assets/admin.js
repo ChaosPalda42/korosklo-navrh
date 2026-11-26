@@ -10,6 +10,7 @@ import { postup, pocty, filtruj, dalsiStav, zmenStav, oznacKrok, STAVY }
   from "./lib/zakazky.mjs";
 import { STITKY, prijmi, pocty as poctyPriloh, serad as seradPrilohy, velikost }
   from "./lib/prilohy.mjs";
+import { prumer, pocty as poctyRecenzi } from "./lib/recenze.mjs";
 import { stavFaktury, dnuPoSplatnosti, prehled } from "./lib/faktura.mjs";
 import { oznacZaplacenou, vystav, csvProUcetni, nazevSouboru } from "./lib/platba.mjs";
 import { lzeFakturovat, zeZakazky } from "./lib/fakturace.mjs";
@@ -109,6 +110,104 @@ function filtry() {
       prefiltruj(obal);
     });
   }
+}
+
+/* ------------------------------------------------- hledání v textech webu */
+
+/** Bez diakritiky a malými písmeny — stejně, jako to má šablona. */
+const srovnej = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function hledaniVTextech() {
+  const pole = document.querySelector("[data-hledat-texty]");
+  const obal = document.querySelector("#seznam-textu");
+  const prazdno = document.querySelector("[data-prazdno-texty]");
+  if (!pole || !obal) return;
+
+  pole.addEventListener("input", () => {
+    const hledane = srovnej(pole.value.trim());
+    let videtSkupin = 0;
+
+    for (const skupina of obal.querySelectorAll("[data-skupina]")) {
+      let videtPoli = 0;
+      const vSkupine = (skupina.dataset.skupina || "").includes(hledane);
+      for (const p of skupina.querySelectorAll("[data-pole-text]")) {
+        const sedi = !hledane || vSkupine || (p.dataset.poleText || "").includes(hledane);
+        p.hidden = !sedi;
+        if (sedi) videtPoli += 1;
+      }
+      skupina.hidden = videtPoli === 0;
+      if (videtPoli) videtSkupin += 1;
+    }
+
+    if (prazdno) prazdno.hidden = videtSkupin > 0;
+  });
+}
+
+/* ------------------------------------------------- recenze (ukázka) */
+
+function recenze() {
+  const seznam = document.querySelector("#seznam-recenzi");
+  if (!seznam) return;
+
+  const STAVY = {
+    nova: ["Nová", "odznak odznak--zlata"],
+    schvalena: ["Na webu", "odznak odznak--zelena"],
+    skryta: ["Skrytá", "odznak"],
+  };
+  const SLOVA = {
+    schvalena: "Recenze je zveřejněná — na webu se objeví mezi ostatními a započítá se do průměru.",
+    skryta: "Recenze zůstane jen tady v administraci. Nikdo na webu ji neuvidí.",
+    nova: "Recenze je zpátky mezi nerozhodnutými.",
+  };
+
+  /** Přepočítá čísla nahoře ze stavu, v jakém je seznam teď. */
+  const prepocti = () => {
+    const data = [...seznam.querySelectorAll("[data-recenze]")].map((e) => ({
+      stav: e.dataset.stav,
+      hodnoceni: Number(e.dataset.hodnoceni),
+    }));
+    const p = poctyRecenzi(data);
+    const zapis = (co, hodnota) => {
+      const e = document.querySelector(`[data-${co}]`);
+      if (e) e.textContent = hodnota;
+    };
+    zapis("prumer", String(prumer(data)).replace(".", ","));
+    zapis("pocet-schvalenych", p.schvalene);
+    zapis("pocet-novych", p.nove);
+    zapis("pocet-skrytych", p.skryte);
+
+    /* a totéž na dvou místech, kde se počet nových ukazuje taky */
+    const vMenu = document.querySelector('[data-pocet-v-menu="noveRecenze"]');
+    if (vMenu) { vMenu.textContent = p.nove; vMenu.hidden = p.nove === 0; }
+    const odznak = document.querySelector("[data-odznak-novych]");
+    if (odznak) {
+      odznak.hidden = p.nove === 0;
+      odznak.querySelector("[data-pocet-novych-2]").textContent = p.nove;
+      odznak.querySelector("[data-tvar-novych]").textContent = p.nove === 1 ? "á" : "é";
+    }
+  };
+
+  seznam.addEventListener("click", (e) => {
+    const tl = e.target.closest("[data-recenze-stav]");
+    if (!tl) return;
+    const kus = tl.closest("[data-recenze]");
+    if (!kus) return;
+
+    const stav = tl.dataset.recenzeStav;
+    kus.dataset.stav = stav;
+
+    const [text, trida] = STAVY[stav] ?? [stav, "odznak"];
+    const stitek = kus.querySelector("[data-stitek-stavu]");
+    if (stitek) stitek.innerHTML = `<span class="${trida}">${text}</span>`;
+
+    /* tlačítko, které by teď nic nedělalo, zmizí — stejně jako v šabloně */
+    for (const b of kus.querySelectorAll("[data-recenze-stav]")) {
+      b.hidden = b.dataset.recenzeStav === stav;
+    }
+
+    prepocti();
+    hlaska(`${SLOVA[stav]} V ukázce se to nikam neukládá.`);
+  });
 }
 
 /* ------------------------------------------------------- ukládání (ukázka) */
@@ -1039,6 +1138,8 @@ function faktury() {
 
 panel();
 filtry();
+hledaniVTextech();
+recenze();
 ukladani();
 fotky();
 nabidka();

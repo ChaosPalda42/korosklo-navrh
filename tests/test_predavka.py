@@ -62,6 +62,11 @@ def pocty() -> dict[str, tuple[str, int]]:
         "skladové karty": (r"\*\*(\d+) skladových karet\*\*", len(sklad["karty"])),
         "pohyby na skladě": (r"a (\d+) pohybů na skladě", len(sklad["pohyby"])),
         "faktury": (r"\*\*(\d+) faktur\*\*", len(nacti("demo/faktury.json"))),
+        "recenze": (r"\*\*Všech (\d+) recenzí\*\*", len(nacti("demo/recenze.json"))),
+        "schválené recenze": (
+            r"je vidět\s+\*\*(\d+) schválených\*\*",
+            sum(1 for r in nacti("demo/recenze.json") if r["stav"] == "schvalena"),
+        ),
         "přílohy zakázek": (
             r"\*\*(\d+) příloh u zakázek\*\*",
             sum(len(z.get("prilohy", [])) for z in nacti("demo/zakazky.json")),
@@ -231,6 +236,26 @@ def test_vynechane_veci_v_ukazce_nejsou(text: str, co: str) -> None:
         assert koren not in obsah, (
             f"{soubor.relative_to(ROOT)} zmiňuje {co}, ale předávka ho vylučuje"
         )
+
+
+def test_ukazka_se_neindexuje(text: str) -> None:
+    """Ukázka nesmí do vyhledávačů — jde na veřejnou adresu a nemá klientce
+    konkurovat. Přepínač je jeden a jmenuje se UKAZKA."""
+    assert "noindex" in text, "předávka neříká, že ukázka je skrytá před vyhledávači"
+    build = (ROOT / "build.mjs").read_text(encoding="utf8")
+    assert re.search(r"^const UKAZKA = true;", build, re.M), (
+        "UKAZKA v build.mjs už není true — ukázka by se začala indexovat"
+    )
+    assert 'zapis("sitemap.xml"' in build, "build nedělá sitemap.xml"
+    assert 'zapis("llms.txt"' in build, "build nedělá llms.txt"
+    layout = (ROOT / "src" / "templates" / "layout.mjs").read_text(encoding="utf8")
+    assert 'ctx.ukazka ? "noindex, nofollow"' in layout, (
+        "hlava stránky neřídí indexování podle ctx.ukazka"
+    )
+    admin = (ROOT / "src" / "templates" / "admin-layout.mjs").read_text(encoding="utf8")
+    assert 'content="noindex, nofollow"' in admin, (
+        "administrace se musí skrývat před vyhledávači vždycky"
+    )
 
 
 def test_web_je_jen_cesky(text: str) -> None:

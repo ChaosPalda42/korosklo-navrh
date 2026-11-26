@@ -1,8 +1,31 @@
-/* Chování veřejného webu. Bez knihoven, bez sledování. */
+/* Chování veřejného webu. Bez knihoven, bez sledování.
+   Modul: formulář recenze kontroluje tentýž kód (lib/recenze.mjs),
+   kterým se web sestavuje — jedno pravidlo, ne dvě. */
+import { zkontroluj } from "./lib/recenze.mjs";
+
 (() => {
   "use strict";
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
+
+  /* --------------------------------------------- úklid úvodní animace
+     Vrstvu zhasne už CSS; tady ji jen vyndáme z DOM a necháme ji přeskočit
+     prvním dotekem, klávesou nebo posunem, ať nikoho nezdržuje. */
+  const uvod = $("[data-uvod-vrstva]");
+  if (uvod && document.documentElement.dataset.uvod === "ano") {
+    const konec = () => {
+      delete document.documentElement.dataset.uvod;
+      uvod.remove();
+      removeEventListener("pointerdown", konec);
+      removeEventListener("keydown", konec);
+      removeEventListener("wheel", konec);
+    };
+    uvod.addEventListener("animationend", (e) => { if (e.animationName === "uvod-zmizi") konec(); });
+    addEventListener("pointerdown", konec);
+    addEventListener("keydown", konec);
+    addEventListener("wheel", konec, { passive: true });
+    setTimeout(konec, 2600);
+  }
 
   /* ------------------------------------------------- hlavička při posunu */
   const hlava = $("[data-hlava]");
@@ -193,5 +216,62 @@
         + "mezi poptávkami.</span>";
       vysledek.scrollIntoView({ behavior: "smooth", block: "center" });
     });
+  }
+
+  /* ------------------------------------------------- formulář recenze */
+  const recenze = $("[data-recenze]");
+  if (recenze) {
+    const vysledek = $("[data-vysledek]", recenze);
+    const chyba = (jmeno, text) => {
+      const p = $(`[data-chyba-pro="${jmeno}"]`, recenze);
+      const pole = $(`[name="${jmeno}"]`, recenze)?.closest(".pole");
+      if (p) { p.textContent = text || ""; p.hidden = !text; }
+      if (pole) {
+        if (text) pole.setAttribute("data-chyba", "ano");
+        else pole.removeAttribute("data-chyba");
+      }
+    };
+
+    recenze.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = new FormData(recenze);
+      const { ok, chyby } = zkontroluj({
+        jmeno: d.get("jmeno"),
+        mesto: d.get("mesto"),
+        hodnoceni: d.get("hodnoceni"),
+        text: d.get("text"),
+        sluzba: d.get("sluzba"),
+        souhlas: recenze.querySelector('[name="souhlas"]').checked,
+      }, { dnes: "", id: "" });
+
+      for (const pole of ["jmeno", "mesto", "hodnoceni", "text", "souhlas"]) {
+        chyba(pole, chyby[pole] || "");
+      }
+
+      if (!ok) {
+        vysledek.hidden = true;
+        $("[data-chyba] input, [data-chyba] textarea", recenze)?.focus();
+        return;
+      }
+
+      vysledek.hidden = false;
+      vysledek.className = "hlaska hlaska--ukazka";
+      vysledek.innerHTML = "<span><strong>Takhle to bude vypadat.</strong> V ukázce se recenze "
+        + "neodesílá. Na hotovém webu by teď čekala v administraci na schválení a zveřejnila by se "
+        + "teprve potom — do té doby ji na webu nikdo neuvidí.</span>";
+      vysledek.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  /* --------------------------- předvyplnění poptávky z odkazu na službu */
+  const druh = $("#druh");
+  if (druh) {
+    const chteny = new URLSearchParams(location.search).get("druh");
+    if (chteny && [...druh.options].some((o) => o.value === chteny)) {
+      druh.value = chteny;
+      druh.closest(".pole")?.setAttribute("data-predvyplneno", "ano");
+      const zprava = $("[data-predvyplneno-zprava]");
+      if (zprava) zprava.hidden = false;
+    }
   }
 })();

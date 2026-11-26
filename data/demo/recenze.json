@@ -1,0 +1,102 @@
+[
+ {
+  "id": "R-0012",
+  "jmeno": "Martina K.",
+  "mesto": "Plzeň",
+  "hodnoceni": 5,
+  "text": "Sprchový kout do panelákové koupelny. Přijeli zaměřit tři dny po poptávce, montáž byla za dva týdny a po sobě uklidili. Sklo sedí přesně, nikde nic neteče.",
+  "datum": "2026-10-28",
+  "sluzba": "sprchove-kouty",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0011",
+  "jmeno": "Jiří P.",
+  "mesto": "Rokycany",
+  "hodnoceni": 5,
+  "text": "Zasklení pergoly u domu. Oceňuji, že mi hned na místě řekli, co nejde a proč, místo aby mi prodali něco, co by za rok netěsnilo. Výsledek je přesně podle dohody.",
+  "datum": "2026-10-09",
+  "sluzba": "zasklivani-pergol",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0010",
+  "jmeno": "Hana Š.",
+  "mesto": "Plzeň",
+  "hodnoceni": 4,
+  "text": "Vnitřní zábradlí na schodiště. Kvalita práce výborná, jen termín se o týden posunul kvůli dodávce skla. Dali vědět dopředu, takže v pohodě.",
+  "datum": "2026-09-30",
+  "sluzba": "vnitrni-zabradli",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0009",
+  "jmeno": "Interiérové studio Vlna",
+  "mesto": "Plzeň",
+  "hodnoceni": 5,
+  "text": "Spolupracujeme na zakázkách pro klienty už třetí rok. Výroba podle výkresu bez doptávání, termíny drží a když se něco rozbije při dopravě, řeší to oni, ne my.",
+  "datum": "2026-09-15",
+  "sluzba": "sklenene-pricky",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0008",
+  "jmeno": "Petr M.",
+  "mesto": "Starý Plzenec",
+  "hodnoceni": 5,
+  "text": "Zrcadlo na míru do předsíně, zakázka za pár tisíc. Chovali se ke mně úplně stejně jako k velkým zakázkám, což dneska není samozřejmost.",
+  "datum": "2026-08-22",
+  "sluzba": "zrcadla",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0007",
+  "jmeno": "Lucie B.",
+  "mesto": "Dobřany",
+  "hodnoceni": 5,
+  "text": "Skleněný obklad za kuchyňskou linku. Poradili mi s odstínem, protože ten můj by se bil s pracovní deskou. Měli pravdu a jsem za to ráda.",
+  "datum": "2026-07-18",
+  "sluzba": "obklady",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0006",
+  "jmeno": "Tomáš V.",
+  "mesto": "Plzeň",
+  "hodnoceni": 4,
+  "text": "Venkovní zábradlí na terasu. Práce dobrá, cena odpovídá. Jen jsem se dvakrát nedovolal, nakonec jsem napsal e-mail a to už šlo hned.",
+  "datum": "2026-06-30",
+  "sluzba": "venkovni-zabradli",
+  "stav": "schvalena"
+ },
+ {
+  "id": "R-0013",
+  "jmeno": "Zdeněk R.",
+  "mesto": "Nýřany",
+  "hodnoceni": 5,
+  "text": "Žáruvzdorné sklo do krbových kamen. Vyrobili ho do druhého dne, protože jsem topil a nebylo čím. Takhle má vypadat služba.",
+  "datum": "2026-11-09",
+  "sluzba": "zaruvzdorna-skla",
+  "stav": "nova"
+ },
+ {
+  "id": "R-0014",
+  "jmeno": "Alena D.",
+  "mesto": "Plzeň",
+  "hodnoceni": 4,
+  "text": "Výměna skla ve dveřích na balkon. Rychlé, čisté, bez řečí. Jen bych uvítala, kdyby šlo platit kartou přímo na místě.",
+  "datum": "2026-11-10",
+  "sluzba": "zasklivani",
+  "stav": "nova"
+ },
+ {
+  "id": "R-0005",
+  "jmeno": "nepodepsáno",
+  "mesto": "",
+  "hodnoceni": 1,
+  "text": "Tohle je ukázka recenze, kterou majitelka neschválila — nikdy se na webu neobjevila. Zůstává jen v administraci, aby bylo vidět, co se s takovou recenzí děje.",
+  "datum": "2026-05-04",
+  "sluzba": "",
+  "stav": "skryta"
+ }
+]

@@ -3,7 +3,10 @@
 
 import { h, odkaz } from "../lib/cesty.mjs";
 import { fotkaKarta, fotkaPlna } from "../lib/obrazky.mjs";
-import { hero, fakta, hlavickaSekce, kartaSluzba, kartaRealizace, galerie, vyzva } from "./casti.mjs";
+import { hero, fakta, hlavickaSekce, kartaSluzba, kartaRealizace, galerie, vyzva, hvezdy, kartaRecenze }
+  from "./casti.mjs";
+import { prumer, pocty, naWeb } from "../lib/recenze.mjs";
+import { sluzba as sluzbaData, recenzeNaWebu } from "./seo.mjs";
 
 /* ------------------------------------------------------------------ úvod */
 
@@ -83,6 +86,20 @@ ${fakta(t.fakta)}
   </div>
 </section>
 
+<section class="sekce sekce--plocha">
+  <div class="obal">
+    ${hlavickaSekce("Co říkají zákazníci", "Recenze z dokončených zakázek",
+      "Recenzi může napsat kdokoli přímo tady na webu. Zveřejníme ji, až ji projdeme — nestahujeme nic odjinud.")}
+    ${souhrnRecenzi(ctx)}
+    <div class="mrizka mrizka--3">
+      ${naWeb(ctx.recenze, { limit: 3 }).map((r) => kartaRecenze(r, ctx.sluzbyPodleId)).join("")}
+    </div>
+    <p style="margin-top:2rem">
+      <a class="tl tl--tichy" href="${odkaz(s, "recenze.html")}">Všechny recenze a napsat vlastní</a>
+    </p>
+  </div>
+</section>
+
 ${vyzva(ctx)}`;
 
   return {
@@ -141,7 +158,7 @@ ${hero(ctx, {
   nadpis: sluzba.nazev,
   perex: sluzba.perex,
   popisFotky: sluzba.nazev,
-  akce: [["kontakt.html", "Poptat tuhle službu", true]],
+  akce: [[`kontakt.html?druh=${sluzba.id}`, "Poptat tuhle službu", true]],
 })}
 <section class="sekce">
   <div class="obal">
@@ -168,9 +185,9 @@ ${souvisejici.length ? `
     <div class="mrizka mrizka--3">${dalsi.map((x) => kartaSluzba(ctx, x)).join("")}</div>
   </div>
 </section>
-${vyzva(ctx, { nadpis: `Potřebujete ${sluzba.zkratka.toLowerCase()}?`, kod: sluzba.fotky[1] ?? sluzba.fotky[0] ?? "29" })}`;
+${vyzva(ctx, { nadpis: `Potřebujete ${sluzba.zkratka.toLowerCase()}?`, kod: sluzba.fotky[1] ?? sluzba.fotky[0] ?? "29", cil: `kontakt.html?druh=${sluzba.id}` })}`;
 
-  return { titulek: sluzba.nazev, popis: sluzba.perex, telo };
+  return { titulek: sluzba.nazev, popis: sluzba.perex, telo, data: sluzbaData(ctx, sluzba) };
 }
 
 /* -------------------------------------------------------------- realizace */
@@ -256,7 +273,7 @@ export function realizaceDetail(ctx, r) {
     <div class="mrizka mrizka--3">${dalsi.map((x) => kartaRealizace(ctx, x, sluzbyPodleId)).join("")}</div>
   </div>
 </section>
-${vyzva(ctx, { kod: r.fotky[0] })}`;
+${vyzva(ctx, { kod: r.fotky[0], cil: `kontakt.html?druh=${r.kategorie}` })}`;
 
   return { titulek: r.nazev, popis: r.perex, telo };
 }
@@ -407,6 +424,7 @@ export function kontakt(ctx) {
           </div>
           <div class="pole">
             <label for="druh">Co potřebujete</label>
+            <p class="pole__napoveda" data-predvyplneno-zprava hidden>Vybráno podle stránky, ze které jste přišli — klidně to změňte.</p>
             <select id="druh" name="druh">
               <option value="">— vyberte —</option>
               ${ctx.sluzby.map((x) => `<option value="${h(x.id)}">${h(x.nazev)}</option>`).join("")}
@@ -471,6 +489,147 @@ export function kontakt(ctx) {
     titulek: "Kontakt a poptávka",
     popis: "Napište nám, co potřebujete. Poptávka je nezávazná a zdarma — ozveme se do dvou pracovních dnů. Na Roudné 1134/68, Plzeň.",
     telo,
+  };
+}
+
+/* -------------------------------------------------------------- recenze */
+
+/** Průměr, počet a rozložení hvězdiček — počítá src/lib/recenze.mjs. */
+function souhrnRecenzi(ctx) {
+  const p = pocty(ctx.recenze);
+  const prum = prumer(ctx.recenze);
+  const radek = (hvezda) => {
+    const kolik = p.hvezdy[String(hvezda)] ?? 0;
+    const dil = p.schvalene ? Math.round((kolik / p.schvalene) * 100) : 0;
+    return `
+      <div class="souhrn__radek">
+        <span>${hvezda} ★</span>
+        <span class="souhrn__pruh"><span style="width:${dil}%"></span></span>
+        <span>${kolik}</span>
+      </div>`;
+  };
+  return `
+<div class="souhrn-recenzi tabule">
+  <div class="souhrn__cislo">
+    <strong>${h(String(prum).replace(".", ","))}</strong>
+    ${hvezdy(prum, { velke: true })}
+    <p>${p.schvalene} ${p.schvalene === 1 ? "recenze" : p.schvalene < 5 ? "recenze" : "recenzí"} od zákazníků</p>
+  </div>
+  <div class="souhrn__rozpad">${[5, 4, 3, 2, 1].map(radek).join("")}</div>
+</div>`;
+}
+
+export function recenze(ctx) {
+  const s = ctx.stranka;
+  const vse = naWeb(ctx.recenze, {});
+  const p = pocty(ctx.recenze);
+
+  const telo = `
+${hero(ctx, {
+  kod: "18",
+  kratky: true,
+  nadpis: "Recenze",
+  perex: "Co o naší práci říkají lidé, kterým jsme sklo vyrobili a namontovali.",
+  popisFotky: "Sprchový kout z čirého skla",
+})}
+
+<section class="sekce">
+  <div class="obal">
+    ${souhrnRecenzi(ctx)}
+    <p class="poznamka-ukazky">V téhle ukázce jsou recenze vymyšlené, abyste viděli, jak sekce vypadá. Na hotovém webu tady budou jen skutečné recenze, které projdou vaším schválením.</p>
+    <div class="mrizka mrizka--3" style="margin-top:2rem">
+      ${vse.map((r) => kartaRecenze(r, ctx.sluzbyPodleId)).join("")}
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha" id="napsat">
+  <div class="obal">
+    ${hlavickaSekce("Napsat recenzi", "Byli jsme u vás?",
+      "Napište pár vět o tom, jak to probíhalo. Recenzi si přečteme a po schválení ji zveřejníme tady na webu. Zveřejňujeme i kritiku — jen potřebujeme vědět, že je od skutečného zákazníka.")}
+    <div class="kontakt-mrizka">
+      <form class="formular tabule" style="padding:clamp(1.5rem,1rem+2vw,2.5rem)" data-recenze novalidate>
+        <div class="dvojice">
+          <div class="pole">
+            <label for="r-jmeno">Jméno <span aria-hidden="true">*</span></label>
+            <p class="pole__napoveda">Stačí křestní jméno a první písmeno příjmení.</p>
+            <input id="r-jmeno" name="jmeno" type="text" autocomplete="name" required>
+            <p class="pole__chyba" data-chyba-pro="jmeno" hidden></p>
+          </div>
+          <div class="pole">
+            <label for="r-mesto">Město</label>
+            <p class="pole__napoveda">Nepovinné.</p>
+            <input id="r-mesto" name="mesto" type="text" autocomplete="address-level2">
+            <p class="pole__chyba" data-chyba-pro="mesto" hidden></p>
+          </div>
+        </div>
+        <div class="dvojice">
+          <div class="pole">
+            <label for="r-sluzba">Co jsme u vás dělali</label>
+            <select id="r-sluzba" name="sluzba">
+              <option value="">— vyberte —</option>
+              ${ctx.sluzby.map((x) => `<option value="${h(x.id)}">${h(x.nazev)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="pole">
+            <span class="pole__label">Hodnocení <span aria-hidden="true">*</span></span>
+            <fieldset class="hodnoceni" data-hodnoceni>
+              <legend class="jen-pro-cteni">Kolik hvězdiček dáváte</legend>
+              ${[5, 4, 3, 2, 1].map((n) => `
+                <label title="${n} z 5">
+                  <input type="radio" name="hodnoceni" value="${n}">
+                  <span aria-hidden="true">★</span>
+                  <span class="jen-pro-cteni">${n} ${n === 1 ? "hvězdička" : n < 5 ? "hvězdičky" : "hvězdiček"}</span>
+                </label>`).join("")}
+            </fieldset>
+            <p class="pole__chyba" data-chyba-pro="hodnoceni" hidden></p>
+          </div>
+        </div>
+        <div class="pole">
+          <label for="r-text">Recenze <span aria-hidden="true">*</span></label>
+          <p class="pole__napoveda">Co jsme dělali, jak to probíhalo a co byste řekli ostatním. Nejmíň 10 znaků.</p>
+          <textarea id="r-text" name="text" required></textarea>
+          <p class="pole__chyba" data-chyba-pro="text" hidden></p>
+        </div>
+        <label class="souhlas">
+          <input type="checkbox" name="souhlas" required>
+          <span>Souhlasím se zveřejněním recenze a jména na webu KORO-SKLO s.r.o. Víc v <a href="${odkaz(s, "ochrana-osobnich-udaju.html")}">ochraně osobních údajů</a>.</span>
+        </label>
+        <p class="pole__chyba" data-chyba-pro="souhlas" hidden></p>
+        <div><button class="tl tl--hlavni" type="submit">Odeslat recenzi ke schválení</button></div>
+        <p class="hlaska hlaska--ukazka" data-vysledek hidden></p>
+      </form>
+
+      <aside class="kontakt-strana">
+        <div class="tabule" style="padding:1.5rem">
+          <p class="ryska">Jak to dál chodí</p>
+          <ol class="postup-strucny">
+            <li>Recenze přijde do administrace jako nová.</li>
+            <li>Majitelka si ji přečte a schválí nebo nechá skrytou.</li>
+            <li>Schválená recenze se objeví tady a započítá se do průměru.</li>
+          </ol>
+        </div>
+        <div class="tabule" style="padding:1.5rem">
+          <p class="ryska">Proč ne hvězdičky z Googlu</p>
+          <p style="margin:0;color:var(--text-tlumený)">Recenze na webu jsou vaše. Nestahujeme je odjinud, takže se tu neobjeví nic, co jste neviděli — a zároveň tu není nic vymyšleného, co by nepatřilo ke skutečné zakázce.</p>
+        </div>
+        <div class="tabule" style="padding:1.5rem">
+          <p class="ryska">Radši zavolat?</p>
+          <p style="margin:0 0 0.75rem;color:var(--text-tlumený)">Zpětná vazba po telefonu je stejně cenná.</p>
+          <a class="tl tl--tichy" href="tel:+420602224735">+420 602 224 735</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+${vyzva(ctx, { nadpis: "Chcete to samé u vás?", text: `${p.schvalene} zákazníků už recenzi napsalo. Napište nám, co potřebujete — poptávka je nezávazná.` })}`;
+
+  return {
+    titulek: "Recenze zákazníků",
+    popis: "Recenze zákazníků KORO-SKLO s.r.o. Zábradlí, sprchové kouty, zasklívání pergol a další sklenářské práce v Plzni a okolí.",
+    telo,
+    data: recenzeNaWebu(ctx),
   };
 }
 

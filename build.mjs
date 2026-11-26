@@ -12,12 +12,20 @@ import { strankaAdmin } from "./src/templates/admin-layout.mjs";
 import { stavPlatnosti } from "./src/lib/nabidka.mjs";
 import { podLimitem } from "./src/lib/sklad.mjs";
 import { stavFaktury } from "./src/lib/faktura.mjs";
+import { sitemap, proRoboty } from "./src/templates/seo.mjs";
 
 const KOREN = dirname(fileURLToPath(import.meta.url));
 const VEN = join(KOREN, "out", "web");
 
 /** Den, ke kterému je ukázka postavená (schůzka s klientkou). */
 const DNES = "2026-11-11";
+
+/** Tenhle build je ukázka: web se nesmí dostat do vyhledávačů a nic se neukládá.
+ *  Na ostrém webu se přepne na false — tím a jen tím se zapne indexování
+ *  (meta robots) a roboti dostanou v robots.txt zelenou. Strukturovaná data,
+ *  sitemap.xml a llms.txt se dělají vždycky, ať je na nich v ukázce vidět,
+ *  co klientka dostane. */
+const UKAZKA = true;
 
 const nacti = (jmeno) => JSON.parse(readFileSync(join(KOREN, "data", jmeno), "utf8"));
 
@@ -37,11 +45,13 @@ const demo = {
   faktury: nacti("demo/faktury.json"),
   platba: nacti("demo/platba.json"),
   statistiky: nacti("demo/statistiky.json"),
+  recenze: nacti("demo/recenze.json"),
 };
 
 demo.klientiPodleId = Object.fromEntries(demo.klienti.map((k) => [k.id, k]));
 demo.pocty = {
   novePoptavky: demo.poptavky.filter((p) => p.stav === "nova").length,
+  noveRecenze: demo.recenze.filter((r) => r.stav === "nova").length,
   konciNabidky: demo.nabidky
     .filter((n) => n.stav === "odeslana" && stavPlatnosti(n, DNES) !== "plati").length,
   podLimitem: podLimitem(demo.sklad.karty).length,
@@ -51,7 +61,7 @@ demo.pocty = {
 const sluzbyPodleId = Object.fromEntries(sluzby.map((x) => [x.id, x]));
 const zaklad = {
   site, sluzby, realizace, fotky, texty, sluzbyPodleId,
-  demo, pocty: demo.pocty, dnes: DNES,
+  demo, pocty: demo.pocty, dnes: DNES, recenze: demo.recenze, ukazka: UKAZKA,
 };
 
 /** Veřejný web: [cesta, funkce] */
@@ -62,6 +72,7 @@ const stranky = [
   ["pro-designery.html", web.proDesignery],
   ["velkoobchod.html", web.velkoobchod],
   ["o-nas.html", web.oNas],
+  ["recenze.html", web.recenze],
   ["kontakt.html", web.kontakt],
   ["ochrana-osobnich-udaju.html", web.gdpr],
   ["404.html", web.nenalezeno],
@@ -73,6 +84,7 @@ const stranky = [
 const strankyAdmin = [
   ["administrace/nastenka.html", admin.nastenka],
   ["administrace/poptavky.html", admin.poptavky],
+  ["administrace/recenze.html", admin.recenze],
   ["administrace/texty.html", admin.texty],
   ["administrace/realizace.html", admin.realizace],
   ["administrace/sluzby.html", admin.sluzby],
@@ -116,8 +128,8 @@ function hlavni() {
 
   for (const [cesta, fn] of stranky) {
     const ctx = { ...zaklad, stranka: cesta };
-    const { titulek, popis, telo, trida, obrazek } = fn(ctx);
-    const html = stranka(ctx, { titulek, popis, telo, trida, obrazek });
+    const { titulek, popis, telo, trida, obrazek, data } = fn(ctx);
+    const html = stranka(ctx, { titulek, popis, telo, trida, obrazek, data });
     zapis(cesta, html);
     bajtu += Buffer.byteLength(html);
   }
@@ -136,8 +148,19 @@ function hlavni() {
     bajtu += Buffer.byteLength(html);
   }
 
-  // robots.txt — ukázka se nemá indexovat
-  zapis("robots.txt", "User-agent: *\nDisallow: /\n");
+  /* robots.txt — ukázka se nemá indexovat, ostrý web ano.
+     Sitemapu a llms.txt dostanou roboti až na ostrém webu, ale v ukázce
+     ty soubory existují, aby je bylo vidět. */
+  zapis("robots.txt", UKAZKA
+    ? "# Ukázka nového webu — do vyhledávačů nepatří.\nUser-agent: *\nDisallow: /\n"
+    : "User-agent: *\nAllow: /\nDisallow: /administrace/\n\n"
+      + `Sitemap: ${site.web}/sitemap.xml\n`);
+
+  // mapa webu pro vyhledávače
+  zapis("sitemap.xml", sitemap(site, stranky.map(([c]) => c), DNES));
+
+  // strojově čitelný souhrn webu pro jazykové modely a asistenty (GEO)
+  zapis("llms.txt", proRoboty(zaklad));
 
   const pocet = stranky.length + strankyAdmin.length + strankyCele.length;
   console.log(`hotovo: ${pocet} stránek (${stranky.length} web, `

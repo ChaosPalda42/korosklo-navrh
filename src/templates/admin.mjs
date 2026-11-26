@@ -6,6 +6,7 @@ import { h, odkaz } from "../lib/cesty.mjs";
 import { cislo, koruny, sMnoznym, datum, datumKratce, posunDnu, pred } from "../lib/cestina.mjs";
 import { fotkaKarta } from "../lib/obrazky.mjs";
 import { ikona, karta, odznak, poznamka, popis, tabulka, rozbal, prazdno } from "./admin-layout.mjs";
+import { prumer, pocty as poctyRecenzi } from "../lib/recenze.mjs";
 
 /* --------------------------------------------------------------- pomůcky */
 
@@ -259,6 +260,112 @@ export function poptavky(ctx) {
   };
 }
 
+/* --------------------------------------------------------------- recenze */
+
+const STAVY_RECENZI = {
+  nova: ["Nová", "zlata"],
+  schvalena: ["Na webu", "zelena"],
+  skryta: ["Skrytá", ""],
+};
+
+/** Štítek stavu recenze. */
+export function stavRecenze(stav) {
+  const [text, barva] = STAVY_RECENZI[stav] ?? [stav, ""];
+  return odznak(text, barva);
+}
+
+function detailRecenze(ctx, r) {
+  const sluzba = ctx.sluzbyPodleId[r.sluzba]?.nazev ?? "—";
+  const tlacitko = (stav, text, hlavni = false) => r.stav === stav ? ""
+    : `<button class="tl${hlavni ? " tl--hlavni" : ""} tl--maly" type="button" data-recenze-stav="${h(stav)}">${h(text)}</button>`;
+
+  return popis([
+    ["Recenze", `<p>${h(r.text)}</p>`],
+    ["Hodnocení", `${"★".repeat(r.hodnoceni)}${"☆".repeat(5 - r.hodnoceni)} (${r.hodnoceni} z 5)`],
+    ["Od koho", `${h(r.jmeno)}${r.mesto ? ` · ${h(r.mesto)}` : ""}`],
+    ["Čeho se týká", h(sluzba)],
+    ["Přišla", `${h(datum(r.datum))} · z formuláře na webu`],
+  ])
+    + `<div class="hlava-stranky__akce netisknout" style="margin-top:1.25rem">`
+    + tlacitko("schvalena", "Zveřejnit na webu", true)
+    + tlacitko("skryta", "Nezveřejňovat")
+    + tlacitko("nova", "Vrátit mezi nové")
+    + `</div>`;
+}
+
+export function recenze(ctx) {
+  const vse = ctx.recenze;
+  const p = poctyRecenzi(vse);
+  const prum = prumer(vse);
+
+  const filtry = `<div class="filtry netisknout">
+  <label class="jen-pro-cteni" for="hledat">Hledat v recenzích</label>
+  <input type="search" id="hledat" placeholder="Hledat jméno, město, text…" data-hledat="#seznam-recenzi">
+  <div class="volby" data-filtr="#seznam-recenzi">
+    <button class="volba" type="button" data-hodnota="" aria-pressed="true">Všechny</button>
+    <button class="volba" type="button" data-hodnota="nova" aria-pressed="false">Nové</button>
+    <button class="volba" type="button" data-hodnota="schvalena" aria-pressed="false">Na webu</button>
+    <button class="volba" type="button" data-hodnota="skryta" aria-pressed="false">Skryté</button>
+  </div>
+</div>`;
+
+  const radky = [...vse]
+    .sort((a, b) => (a.stav === "nova" ? 0 : 1) - (b.stav === "nova" ? 0 : 1)
+      || String(b.datum).localeCompare(String(a.datum)))
+    .map((r) => {
+      const hlavni = `<strong>${h(r.jmeno)}</strong>`
+        + `<span class="tabulka__pod">${"★".repeat(r.hodnoceni)} · ${h(r.mesto || "bez města")} · ${h(zkrat(r.text, 70))}</span>`;
+      const vedle = [
+        `<span>${h(pred(r.datum, ctx.dnes))}</span>`,
+        `<span data-stitek-stavu>${stavRecenze(r.stav)}</span>`,
+      ].join("");
+
+      return `<div data-recenze="${h(r.id)}" data-stav="${h(r.stav)}" data-hodnoceni="${r.hodnoceni}" data-datum="${h(r.datum)}"`
+        + ` data-text="${h([r.jmeno, r.mesto, r.text].join(" ").toLowerCase())}">`
+        + rozbal({ hlavni, vedle, telo: detailRecenze(ctx, r) })
+        + `</div>`;
+    }).join("");
+
+  const telo = karta({
+    nadpis: "Co je na webu vidět",
+    telo: `<div class="prehled-recenzi">
+      <div><strong data-prumer>${h(String(prum).replace(".", ","))}</strong><span>průměr ze zveřejněných</span></div>
+      <div><strong data-pocet-schvalenych>${p.schvalene}</strong><span>zveřejněných recenzí</span></div>
+      <div><strong data-pocet-novych>${p.nove}</strong><span>čeká na vaše rozhodnutí</span></div>
+      <div><strong data-pocet-skrytych>${p.skryte}</strong><span>nezveřejněných</span></div>
+    </div>`
+      + poznamka("Recenze se na web nedostane sama. Dokud ji nezveřejníte, je vidět jen tady — "
+        + "a kdykoli ji můžete zase skrýt. Nic se nestahuje z Googlu ani odjinud.",
+        { jmenoIkony: "info" }),
+  })
+    + filtry
+    + karta({
+      nadpis: `Recenze (${vse.length})`,
+      vedle: `<span class="odznak odznak--zlata" data-odznak-novych${p.nove ? "" : " hidden"}>`
+        + `<span data-pocet-novych-2>${p.nove}</span> nov<span data-tvar-novych>${p.nove === 1 ? "á" : "é"}</span></span>`,
+      telo: `<div id="seznam-recenzi">${radky}</div>`
+        + `<div class="prazdno" data-prazdno hidden>${ikona("hledat")}`
+        + `<strong>Nic se nenašlo</strong><p>Zkuste jiné slovo nebo jiný filtr.</p></div>`,
+      tesne: true,
+      pata: "V ukázce se rozhodnutí nikam neukládá — po obnovení stránky je všechno zpátky. "
+        + "Na hotovém webu se zveřejněná recenze objeví na stránce Recenze a započítá se do průměru.",
+    });
+
+  return {
+    titulek: "Recenze",
+    nadpis: "Recenze od zákazníků",
+    perex: "Co lidé napsali přes formulář na webu. Zveřejní se až to, co pustíte dál.",
+    cesta: [{ nazev: "Administrace", kam: "administrace/nastenka.html" }, { nazev: "Recenze" }],
+    telo,
+  };
+}
+
+/** Zkrácení textu na délku se třemi tečkami. */
+function zkrat(text, kolik) {
+  const t = String(text ?? "").trim();
+  return t.length <= kolik ? t : `${t.slice(0, kolik - 1).trimEnd()}…`;
+}
+
 /* ----------------------------------------------------------------- texty */
 
 /** Co se dá na webu přepsat. Cesta je do data/texty.json. */
@@ -360,17 +467,36 @@ function poleTextu(texty, p) {
   throw new Error(`neznámý druh pole: ${p.druh}`);
 }
 
+/** Text pro hledání: bez diakritiky a malými písmeny. */
+function proHledani(...kusy) {
+  return kusy.flat(Infinity).filter((x) => x != null).join(" ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 export function texty(ctx) {
   const { texty: t, stranka } = ctx;
 
-  const skupiny = TEXTY_SKUPINY.map((s) => karta({
+  /* Každé pole nese text, ve kterém hledá políčko nahoře — nadpis, nápověda
+     i samotná hodnota. Skupina (karta) se schová, když v ní nic nezbude. */
+  const obalPole = (p) => `<div data-pole-text="${h(proHledani(p.nazev, p.napoveda, hodnotaTextu(t, p.cesta)))}">`
+    + poleTextu(t, p) + `</div>`;
+
+  const hledani = `<div class="filtry netisknout">
+  <label class="jen-pro-cteni" for="hledat-texty">Hledat v textech</label>
+  <input type="search" id="hledat-texty" data-hledat-texty
+    placeholder="Hledat podle slova z textu, třeba „pergola“ nebo „telefon“…">
+</div>`;
+
+  const skupiny = `<div id="seznam-textu">` + TEXTY_SKUPINY.map((s) => `<div data-skupina="${h(proHledani(s.nazev))}">` + karta({
     nadpis: s.nazev,
     vedle: `<a class="tl tl--maly" href="${odkaz(stranka, s.kam)}" target="_blank" rel="noopener">`
       + `${ikona("ven")} Zobrazit stránku</a>`,
-    telo: s.pole.map((p) => poleTextu(t, p)).join(""),
+    telo: s.pole.map(obalPole).join(""),
     pata: `<button class="tl tl--hlavni tl--maly" type="button" data-uloz>${ikona("uloz")} Uložit změny</button>`
       + `<span>Změní se jen text, vzhled zůstane.</span>`,
-  })).join("");
+  }) + `</div>`).join("")
+    + `</div><div class="prazdno" data-prazdno-texty hidden>${ikona("hledat")}`
+    + `<strong>Nic se nenašlo</strong><p>Zkuste jiné slovo — hledá se v nadpisech i v samotných textech.</p></div>`;
 
   return {
     titulek: "Texty na webu",
@@ -380,7 +506,7 @@ export function texty(ctx) {
     cesta: [{ nazev: "Administrace", kam: "administrace/nastenka.html" }, { nazev: "Texty na webu" }],
     telo: poznamka("<strong>V ukázce se nic neukládá.</strong> Tlačítko <em>Uložit</em> jen ukáže, "
       + "jak se to bude chovat; po obnovení stránky je text zpátky jako dřív.")
-      + skupiny,
+      + hledani + skupiny,
   };
 }
 

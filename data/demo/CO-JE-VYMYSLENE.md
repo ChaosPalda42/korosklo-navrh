@@ -19,6 +19,15 @@ a jak by se v tom pracovalo, ne o skutečné zákazníky.
 - **Názvy realizací, místa, roky a technické parametry.** Fotky jsou vaše,
   popisky k nim jsou náš vzor. Doplníme je podle pravdy.
 
+### Web — recenze
+- **Všech 10 recenzí** je vymyšlených, včetně jmen a měst. Na webu je vidět
+  **7 schválených**, dvě čekají v administraci na schválení a jedna je skrytá,
+  aby bylo vidět, jak se recenze schová. Na hotovém webu budou jen skutečné
+  recenze od vašich zákazníků — a jen ty, které schválíte. Z Googlu se nic
+  netahá, recenze píšou lidé přímo na webu.
+- Průměr hodnocení i počty u hvězdiček se počítají z těch recenzí, nejsou
+  napsané ručně — na ostrém webu se budou počítat ze skutečných.
+
 ### Administrace — nástěnka
 - **Všechna čísla statistik** (návštěvy, zobrazení, poptávky, kliknutí na telefon,
   graf po dnech, nejčtenější stránky, zdroje, zařízení, hledané výrazy).
@@ -55,11 +64,33 @@ to vaše ceny. Před ostrým provozem se naplní vaše.
 - **Export pro účetní** si soubor poskládá přímo v prohlížeči a nikam ho
   neposílá. Je to obyčejná tabulka se středníky, kterou otevře i Excel.
 - **Poptávkový formulář na webu neposílá e-mail.** Ukáže jen hlášku, co by se stalo.
+- **Formulář recenze na webu nic neodesílá.** Hlídá, co je vyplněné špatně
+  (ta kontrola je hotová a použije se i na ostrém webu), ale pak jen ukáže
+  hlášku. Schválení a skrytí recenze v administraci drží taky jen do obnovení
+  stránky.
+- **Administrace nepřidává ani nemaže celé stránky.** Mění texty, fotky,
+  kontakty a realizace — struktura webu zůstává, jak je navržená.
 - **Přihlášení do administrace nic nekontroluje.** Stačí kliknout na *Přihlásit se*.
 - **Tisk nabídky** používá tiskový dialog prohlížeče (odtud se dělá i PDF).
   V ostré verzi bude PDF generované na serveru.
 
-## Co je ve ukázce záměrně vynechané
+## Vyhledávače a AI asistenti (SEO a GEO)
+
+- Každá stránka nese **strukturovaná data** podle schema.org: údaje firmy,
+  adresu, otevírací dobu, působnost, seznam služeb a průměr recenzí ve tvaru,
+  kterému rozumí vyhledávač. Skládají se z dat webu, nepíšou se ručně, takže
+  se nemůžou rozejít s tím, co je na stránce.
+- **`/sitemap.xml`** — mapa všech veřejných stránek pro vyhledávače.
+- **`/llms.txt`** — strojově čitelný souhrn webu pro jazykové modely
+  a AI asistenty: kdo jste, co děláte, kde, kontakty, otevírací doba, postup
+  zakázky a hodnocení. Když se někdo zeptá asistenta na sklenáře v Plzni,
+  má odkud vzít fakta, a nemusí si je domýšlet z obrázků.
+- **Ukázka je schválně skrytá před vyhledávači** (`noindex` v hlavě stránky
+  a zákaz v `robots.txt`), ať nekonkuruje vašemu dnešnímu webu. Na ostrém webu
+  se to jedním přepínačem obrátí: indexování se zapne a do `robots.txt` přijde
+  odkaz na sitemapu. Administrace zůstane skrytá vždycky.
+
+## Co je v ukázce záměrně vynechané
 
 Podle schůzky: **cenový konfigurátor** a **chatbot** v zadání nejsou.
 Web je **jen česky**, jeden jazyk.
