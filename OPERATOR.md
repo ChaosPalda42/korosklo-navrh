@@ -219,3 +219,15 @@ na `main` (commit 88e6172).
 Otevřené: logo ještě neprošlo schválením klientky (má se na ně podívat před
 odsouhlasením vzhledu), přístupy na hosting klientka nedodala — bez nich se
 ostrá verze nasadit nedá. Termín **7. 12.**
+
+### 2026-11-26 odpoledne — formulář seděl na rámu
+
+Michael: *„Ta pole jsou příliš nalepená na tom rámu."* Příčina nebyla
+v hodnotě odsazení, ale v zápisu: inline styl
+`padding:clamp(1.5rem,1rem+2vw,2.5rem)` je neplatné CSS — `+` musí mít kolem
+sebe mezery — takže prohlížeč zahodil celou deklaraci a formulář měl
+`padding: 0`. Stejný zápis byl i u formuláře recenzí a u středu stránky 404.
+Odsazení je teď v `style.css` (`.formular.tabule`, `.stred-stranky`) správně
+zapsané a novou bránou `tests/test_styly.py` projde matematika v CSS i
+v inline stylech šablon (ověřeno i naopak: před opravou byla červená).
+Změřeno v prohlížeči, ne odhadnuto: 40 px na šířku 1280, 37 px na 1024.
