@@ -403,7 +403,7 @@ export function kontakt(ctx) {
   <div class="obal">
     ${hlavickaSekce("Kontakt", t.nadpis, t.perex)}
     <div class="kontakt-mrizka">
-      <form class="formular tabule" style="padding:clamp(1.5rem,1rem+2vw,2.5rem)" data-poptavka novalidate>
+      <form class="formular tabule" data-poptavka novalidate>
         <div class="dvojice">
           <div class="pole">
             <label for="jmeno">Jméno a příjmení <span aria-hidden="true">*</span></label>
@@ -548,7 +548,7 @@ ${hero(ctx, {
     ${hlavickaSekce("Napsat recenzi", "Byli jsme u vás?",
       "Napište pár vět o tom, jak to probíhalo. Recenzi si přečteme a po schválení ji zveřejníme tady na webu. Zveřejňujeme i kritiku — jen potřebujeme vědět, že je od skutečného zákazníka.")}
     <div class="kontakt-mrizka">
-      <form class="formular tabule" style="padding:clamp(1.5rem,1rem+2vw,2.5rem)" data-recenze novalidate>
+      <form class="formular tabule" data-recenze novalidate>
         <div class="dvojice">
           <div class="pole">
             <label for="r-jmeno">Jméno <span aria-hidden="true">*</span></label>
@@ -652,7 +652,7 @@ export function nenalezeno(ctx) {
   const s = ctx.stranka;
   const telo = `
 <section class="sekce">
-  <div class="obal obal--uzky" style="text-align:center;padding-block:clamp(2rem,1rem+5vw,6rem)">
+  <div class="obal obal--uzky stred-stranky">
     <p class="ryska" style="justify-content:center">Chyba 404</p>
     <h1>Tuhle stránku nemáme</h1>
     <p style="color:var(--text-tlumený);font-size:1.125rem">Nejspíš jsme ji přesunuli, nebo je v odkazu překlep. Zkuste to z úvodu — nebo nám napište a najdeme to za vás.</p>

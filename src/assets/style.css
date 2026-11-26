@@ -386,6 +386,10 @@ p:last-child { margin-bottom: 0; }
 
 /* --------------------------------------------------------------- formulář */
 .formular { display: grid; gap: 1.1rem; }
+/* Formulář v tabuli potřebuje vzduch — pole nesmí sedět na rámu.
+   (Mezery kolem `+` jsou povinné, bez nich prohlížeč celé odsazení zahodí.) */
+.formular.tabule { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.formular.tabule > .mrizka { margin: 0; }
 .pole { display: grid; gap: 0.4rem; }
 .pole > label { font-family: var(--f-nadpis); font-weight: 600; font-size: 0.9375rem; }
 .pole__napoveda { color: var(--text-slabý); font-size: 0.85rem; }
@@ -414,6 +418,7 @@ p:last-child { margin-bottom: 0; }
 .nahraj__kus button { background: none; border: 0; color: var(--text-slabý); cursor: pointer; padding: 0 0.2rem; }
 .nahraj__kus button:hover { color: var(--chyba); }
 
+.stred-stranky { text-align: center; padding-block: clamp(2rem, 1rem + 5vw, 6rem); }
 .souhlas { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.9rem; color: var(--text-tlumený); }
 .souhlas input { margin-top: 0.3rem; flex: none; width: 1.05rem; height: 1.05rem; accent-color: var(--zlata); }
 
