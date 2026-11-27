@@ -54,7 +54,21 @@ kde u každé služby svítil štítek *Na míru* / *Pro firmy*.
 ## Video z velké montáže
 
 Ano, dát se na web dá a dává smysl: na velké montáži je vidět rozsah
-zakázek, které zvládnete. Navrhujeme ho umístit na stránku *Realizace*
-nebo *Pro designéry a firmy* jako jednu ukázku, ne na úvod, aby web zůstal
-rychlý. Pošlete prosím soubor, nebo odkaz, pokud je video na YouTube —
-to je pro web i levnější, protože se nemusí načítat z vašeho hostingu.
+zakázek, které zvládnete. **Místo pro video jsme už připravili** — je na
+stránce *Realizace* pod galerií, nad výzvou k poptávce. Teď tam uvidíte
+rámeček s přerušovanou hranou a nápisem *Místo pro video z montáže*;
+ten je vidět jen v ukázce, na hotovém webu by tam zatím nebylo nic.
+
+Jak se video objeví: v administraci v *Textech na webu* je karta
+**Realizace — video a výzva** a v ní políčko *Odkaz na video*. Vloží se do
+něj odkaz z YouTube (stačí zkopírovat z adresního řádku) nebo název
+nahraného souboru. Nadpis i odstavec nad videem se přepisují ve stejné kartě.
+
+Na úvodní stránku video nedáváme, aby web zůstal rychlý — a ze stejného
+důvodu se nenačítá předem ani na *Realizacích*: návštěvník nejdřív uvidí
+jen fotku s tlačítkem a přehrávač se spustí teprve po kliknutí. Dokud
+nikdo neklikne, z webu na YouTube nejde žádný požadavek.
+
+Pošlete prosím soubor, nebo odkaz, pokud je video na YouTube — odkaz je
+pro web i levnější, protože se video nemusí načítat z vašeho hostingu.
+Když pošlete soubor, dejte prosím vědět, jestli má být ke stažení.

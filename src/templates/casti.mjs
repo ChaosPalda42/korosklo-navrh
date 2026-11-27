@@ -1,7 +1,8 @@
 /** Opakující se části stránek. */
 
-import { h, odkaz } from "../lib/cesty.mjs";
+import { h, odkaz, koren } from "../lib/cesty.mjs";
 import { fotkaKarta, fotkaPlna, fotkaHero } from "../lib/obrazky.mjs";
+import { rozpoznej } from "../lib/video.mjs";
 
 /** Hero s fotkou na pozadí a skleněným panelem. */
 export function hero(ctx, { kod, nadpis, perex, akce = [], kratky = false, popisFotky = "" }) {
@@ -85,6 +86,64 @@ export function galerie(ctx, kody, popis) {
   const plne = kody.map((kod, i) => `
     <template data-plna="${i}">${fotkaPlna(s, kod, `${popis} — fotografie ${i + 1}`, ctx.fotky, { lazy: false })}</template>`).join("");
   return `<div class="galerie" data-galerie>${dlazdice}</div>${plne}`;
+}
+
+/* Fotka, která drží místo videu, dokud nemáme jeho vlastní náhled. */
+const PLAKAT_VIDEA = "10";
+
+/** Místo pro video z montáže.
+ *
+ *  Co se ukáže, rozhoduje jedno políčko v datech (`texty.realizace.videoOdkaz`),
+ *  aby se video dalo vyměnit v administraci bez zásahu do kódu:
+ *   - prázdné políčko — v ukázce zůstane držené místo, na hotovém webu nic,
+ *   - odkaz na YouTube — nejdřív jen fotka s tlačítkem; přehrávač se vloží
+ *     teprve po kliknutí, takže dokud nikdo neklikne, na YouTube neodejde
+ *     ani jeden požadavek,
+ *   - nahraný soubor — vlastní přehrávač, který se taky nestahuje předem.
+ */
+export function videoBlok(ctx) {
+  const t = ctx.texty.realizace;
+  const v = rozpoznej(t.videoOdkaz);
+  if (v.druh === "nic" && !ctx.ukazka) return "";
+
+  const s = ctx.stranka;
+  const plakat = `${koren(s)}assets/img/foto/${PLAKAT_VIDEA}-1200.webp`;
+  let okno;
+
+  if (v.druh === "youtube") {
+    okno = `
+      <a class="video__spust" href="${h(v.stranka)}" target="_blank" rel="noopener"
+         data-video="${h(v.vlozeny)}">
+        ${fotkaPlna(s, PLAKAT_VIDEA, "", ctx.fotky, { sizes: "(max-width: 56rem) 100vw, 900px" })}
+        <span class="video__znak" aria-hidden="true"></span>
+        <span class="video__text">Pustit video</span>
+      </a>
+      <p class="video__pod">Přehrávač z YouTube se načte teprve po kliknutí.</p>`;
+  } else if (v.druh === "soubor") {
+    const kam = v.venku ? v.soubor : `${koren(s)}assets/video/${v.soubor}`;
+    okno = `
+      <video class="video__prehravac" controls preload="none" playsinline poster="${h(plakat)}">
+        <source src="${h(kam)}" type="${h(v.typ)}">
+        <a href="${h(kam)}">Stáhnout video</a>
+      </video>`;
+  } else {
+    okno = `
+      <div class="video__misto">
+        <span class="video__znak" aria-hidden="true"></span>
+        <p>Místo pro video z montáže</p>
+      </div>
+      <p class="hlaska hlaska--ukazka">Tohle místo vidíte jen vy v ukázce — na hotovém
+      webu by tu zatím nebylo nic. Jakmile pošlete video nebo odkaz na YouTube, objeví se
+      právě tady; vložit odkaz jde v administraci v <strong>Textech na webu</strong>.</p>`;
+  }
+
+  return `
+<section class="sekce sekce--tesna" id="video">
+  <div class="obal">
+    ${hlavickaSekce("Z montáže", t.videoNadpis, t.videoPopis)}
+    <div class="video">${okno}</div>
+  </div>
+</section>`;
 }
 
 /** Výzva k poptávce na konci stránky. Nadpis i text jsou v datech

@@ -3,7 +3,7 @@
 
 import { h, odkaz } from "../lib/cesty.mjs";
 import { fotkaKarta, fotkaPlna } from "../lib/obrazky.mjs";
-import { hero, fakta, hlavickaSekce, kartaSluzba, kartaRealizace, galerie, vyzva, hvezdy, kartaRecenze }
+import { hero, fakta, hlavickaSekce, kartaSluzba, kartaRealizace, galerie, videoBlok, vyzva, hvezdy, kartaRecenze }
   from "./casti.mjs";
 import { prumer, pocty, naWeb } from "../lib/recenze.mjs";
 import { sluzba as sluzbaData, recenzeNaWebu } from "./seo.mjs";
@@ -217,6 +217,7 @@ ${hero(ctx, {
     <p class="hlaska" data-nic hidden style="margin-top:1.5rem">V téhle kategorii zatím nic nemáme.</p>
   </div>
 </section>
+${videoBlok(ctx)}
 ${vyzva(ctx, { nadpis: texty.realizace.vyzvaNadpis, text: texty.realizace.vyzvaText })}`;
 
   return {

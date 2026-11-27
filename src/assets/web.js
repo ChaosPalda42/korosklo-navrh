@@ -113,6 +113,28 @@ import { zkontroluj } from "./lib/recenze.mjs";
     });
   }
 
+  /* ------------------------------------------------------ video z montáže
+     Dokud nikdo neklikne, na stránce není ani kousek cizího přehrávače.
+     Kliknutí vymění fotku za vložené video (bez cookies) a hned ho pustí.
+     Když skript nejede, odkaz prostě otevře video na YouTube. */
+  const spust = $("[data-video]");
+  if (spust) {
+    spust.addEventListener("click", (e) => {
+      e.preventDefault();
+      const ram = document.createElement("div");
+      ram.className = "video__ram";
+      const okno = document.createElement("iframe");
+      okno.src = spust.dataset.video;
+      okno.title = "Video z montáže";
+      okno.allow = "autoplay; fullscreen; picture-in-picture";
+      okno.setAttribute("allowfullscreen", "");
+      ram.append(okno);
+      spust.replaceWith(ram);
+      /* vysvětlivka „načte se po kliknutí" už nemá co vysvětlovat */
+      ram.parentElement?.querySelector(".video__pod")?.remove();
+    });
+  }
+
   /* ----------------------------------------------------- nahrávání fotek */
   const nahraj = $("[data-nahraj]");
   if (nahraj) {

@@ -278,3 +278,26 @@ samotného textu. Opraveno v b64880d:
   a od klientky (1), aby předávka nemohla tvrdit, že je všechno z galerie.
 
 Otevřené: video z velké montáže (čeká se na soubor nebo odkaz na YouTube).
+
+## 28. 11. 2026 — potřetí: místo pro video z montáže
+
+Michael: „Ano, připrav místo.“ Video od klientky ještě nedorazilo, takže se
+připravilo místo, které se zaplní jedním políčkem v administraci.
+
+- Jedno políčko v datech rozhoduje, co se ukáže: `texty.realizace.videoOdkaz`
+  (administrace → Texty na webu → *Realizace — video a výzva*). Rozpoznání
+  odkazu je v `src/lib/video.mjs`, aby ho četl web i brána — ne dvě pravidla.
+- Tři stavy: prázdné políčko = v ukázce držené místo s přerušovanou hranou,
+  na ostrém webu nic (`ctx.ukazka`); odkaz na YouTube = fotka s tlačítkem
+  a přehrávač se vkládá teprve po kliknutí (v HTML není žádný `<iframe>`
+  a nikam se nic nenačítá); název souboru = vlastní přehrávač s
+  `preload="none"`, soubor patří do `src/assets/video/` (build kopíruje
+  celé `src/assets`).
+- Brána `tests/test_video.py` (19 testů): vykreslí blok ve všech stavech
+  v Node a hledá v hotovém HTML. Ověřeno mutací — `<iframe>` vložený rovnou
+  do šablony ji shodí. Celkem 534 testů zeleně.
+- Blok je na *Realizacích* mezi galerií a výzvou, kotva `#video`.
+- Do předávky přibylo, že nadpis a odstavec nad videem jsou náš vzor a že
+  držené místo vidí jen ukázka.
+
+Otevřené: soubor nebo odkaz na video od klientky.

@@ -495,6 +495,68 @@ p:last-child { margin-bottom: 0; }
 .vyzva__panel h2 { margin-bottom: 0.75rem; }
 .vyzva__panel p { color: var(--text-tlumený); }
 
+/* ------------------------------------------------------------------ video */
+/* Video z montáže. Nejdřív je vidět jen fotka s tlačítkem — přehrávač
+   z YouTube se vloží teprve po kliknutí, aby stránka zůstala rychlá
+   a dokud nikdo neklikne, neodcházel odsud žádný požadavek.
+   Dokud video nemáme, drží místo rámeček s přerušovanou hranou. */
+.video { max-width: 60rem; }
+.video__spust,
+.video__misto,
+.video__prehravac,
+.video__ram {
+  display: block; position: relative; width: 100%;
+  aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--okraj); border-radius: var(--r);
+  background: var(--plocha-2);
+}
+.video__spust { text-decoration: none; transition: border-color var(--přechod); }
+.video__spust img { width: 100%; height: 100%; object-fit: cover; }
+.video__spust::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(65% 65% at 50% 48%, rgba(9, 13, 16, 0.2), rgba(9, 13, 16, 0.66));
+}
+.video__spust:hover { border-color: var(--okraj-silný); }
+
+/* kolečko s trojúhelníkem — tlačítko „pustit" */
+.video__znak {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1;
+  width: clamp(3.25rem, 2rem + 4vw, 4.5rem); aspect-ratio: 1;
+  display: grid; place-items: center;
+  border: 1px solid var(--okraj-silný); border-radius: 50%;
+  background: var(--sklo-silné);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: transform var(--přechod), border-color var(--přechod);
+}
+.video__znak::before {
+  content: ""; width: 0; height: 0; margin-left: 0.28rem;
+  border-left: 1.05rem solid var(--zlata);
+  border-block: 0.62rem solid transparent;
+}
+.video__spust:hover .video__znak { transform: scale(1.06); border-color: var(--zlata); }
+
+.video__text {
+  position: absolute; left: 50%; bottom: 1.1rem; translate: -50% 0; z-index: 1;
+  font-family: var(--f-nadpis); font-weight: 600; font-size: 0.8125rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+}
+.video__pod { margin-top: 0.85rem; font-size: 0.9rem; color: var(--text-slabý); }
+
+/* držené místo, než video dorazí */
+.video__misto {
+  display: grid; place-items: center; align-content: center; gap: 1.1rem;
+  border-style: dashed; border-color: var(--okraj-silný);
+}
+.video__misto p {
+  margin: 0; font-family: var(--f-nadpis); font-size: 0.8125rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-slabý);
+}
+.video__misto .video__znak { position: static; translate: none; }
+.video .hlaska { margin-top: 1rem; }
+
+.video__ram iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video__prehravac { object-fit: cover; background: #000; }
+
 /* --------------------------------------------------------------- drobky */
 .drobky { padding-top: 1.5rem; font-size: 0.9rem; color: var(--text-slabý); display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .drobky a { color: var(--text-tlumený); text-decoration: none; }

@@ -393,9 +393,15 @@ const TEXTY_SKUPINY = [
     ],
   },
   {
-    nazev: "Realizace — výzva pod galerií",
+    nazev: "Realizace — video a výzva",
     kam: "realizace/index.html",
     pole: [
+      { cesta: "realizace.videoNadpis", nazev: "Nadpis nad videem", druh: "text" },
+      { cesta: "realizace.videoPopis", nazev: "Odstavec nad videem", druh: "textarea" },
+      { cesta: "realizace.videoOdkaz", nazev: "Odkaz na video", druh: "text",
+        napoveda: "Odkaz na YouTube (stačí zkopírovat z adresního řádku) nebo název "
+          + "nahraného souboru, třeba montaz.mp4. Dokud je políčko prázdné, video "
+          + "na stránce není a nic se nenačítá." },
       { cesta: "realizace.vyzvaNadpis", nazev: "Nadpis výzvy", druh: "text" },
       { cesta: "realizace.vyzvaText", nazev: "Text výzvy", druh: "textarea" },
     ],

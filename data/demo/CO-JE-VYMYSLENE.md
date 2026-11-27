@@ -21,6 +21,8 @@ a jak by se v tom pracovalo, ne o skutečné zákazníky.
 ### Web
 - **Názvy realizací, místa, roky a technické parametry.** Fotky jsou vaše,
   popisky k nim jsou náš vzor. Doplníme je podle pravdy.
+- **Nadpis a odstavec nad videem** na stránce *Realizace* jsou náš vzor —
+  přepsat se dají v administraci.
 
 ### Web — recenze
 - **Všech 10 recenzí** je vymyšlených, včetně jmen a měst. Na webu je vidět
@@ -71,6 +73,12 @@ to vaše ceny. Před ostrým provozem se naplní vaše.
   (ta kontrola je hotová a použije se i na ostrém webu), ale pak jen ukáže
   hlášku. Schválení a skrytí recenze v administraci drží taky jen do obnovení
   stránky.
+- **Místo pro video z montáže** na stránce *Realizace* je zatím prázdné —
+  čekáme na soubor nebo odkaz na YouTube. Rámeček s přerušovanou hranou
+  vidíte jen v ukázce; na hotovém webu by tam zatím nebylo nic. Až video
+  vložíte, návštěvník nejdřív uvidí jen fotku s tlačítkem a přehrávač
+  z YouTube se načte teprve po kliknutí — do té doby odtud na YouTube
+  nejde žádný požadavek.
 - **Administrace nepřidává ani nemaže celé stránky.** Mění texty, fotky,
   kontakty a realizace — struktura webu zůstává, jak je navržená.
 - **Přihlášení do administrace nic nekontroluje.** Stačí kliknout na *Přihlásit se*.
