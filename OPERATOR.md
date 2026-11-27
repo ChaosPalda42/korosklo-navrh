@@ -231,3 +231,28 @@ Odsazení je teď v `style.css` (`.formular.tabule`, `.stred-stranky`) správně
 zapsané a novou bránou `tests/test_styly.py` projde matematika v CSS i
 v inline stylech šablon (ověřeno i naopak: před opravou byla červená).
 Změřeno v prohlížeči, ne odhadnuto: 40 px na šířku 1280, 37 px na 1024.
+
+## 28. 11. 2026 — zpráva klientky (čtyři body)
+
+Klientka napsala e-mail (přes Michaela) se čtyřmi připomínkami; přílohy
+s fotkami k nám nedorazily. Zapracováno v f8b6586:
+
+1. **Úvodní fotky bez pergoly** — manžel ji tam nechce. Hero na domovské
+   stránce je fotka 10 (zábradlí u dřevěného schodiště), pergola vypadla
+   i z výběru služeb a realizací na úvodu (`MIMO_UVOD` ve `web.mjs`).
+   Služba i realizace zůstávají, jen ne na domovské stránce.
+2. **Texty formulářů od klientky doslova** a nově v datech:
+   `texty.kontakt.napoveda` (pole Zpráva) a `texty.vyzva` (výzva na konci
+   stránek, dřív natvrdo v `casti.mjs`). Obojí jde přepsat v administraci.
+3. **Patička** — sloupec Služby má všech jedenáct (byl `slice(0, 6)`),
+   v sloupci Web přibyl odkaz Recenze (dosud vedl na recenze jen úvod,
+   přestože předávka tvrdila opak).
+4. **Přehled služeb bez dělení na domácnosti a firmy** — jeden seznam pod
+   `texty.sluzby` (nadpis „Skleněná řešení na míru“, perex, výzva „Vaše
+   představa. Naše zkušenosti.“). Štítek Na míru / Pro firmy zmizel i
+   z administrace; pole `vetev` v `data/sluzby.json` zůstává nepoužité.
+
+Pro klientku sepsáno v `data/demo/ZMENY-PODLE-ZPRAVY-28-11.md`.
+
+Otevřené: fotky z přílohy (nedorazily) a video z velké montáže — doporučeno
+na Realizace nebo Pro designéry, ne na úvod. Čeká se na soubor nebo odkaz.
