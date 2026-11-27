@@ -51,8 +51,16 @@ def cislo(text: str, vzor: str) -> int:
 def pocty() -> dict[str, tuple[str, int]]:
     """{jméno tvrzení: (regulární výraz do předávky, skutečnost z dat)}"""
     sklad = nacti("demo/sklad.json")
+    fotky = nacti("fotky.json").values()
     return {
-        "fotky realizací": (r"(\d+) fotek je z galerie", len(nacti("fotky.json"))),
+        "fotky z webu klientky": (
+            r"(\d+) fotek je z galerie",
+            sum(1 for f in fotky if f["zdroj"] == "web"),
+        ),
+        "fotky od klientky": (
+            r"(\d+) fotku jste nám poslala",
+            sum(1 for f in fotky if f["zdroj"] == "od-klientky"),
+        ),
         "texty služeb": (r"Texty služeb\*\* — všech (\d+|\w+),", len(nacti("sluzby.json"))),
         "odstavce o nás": (r"(\d+|\w+) odstavců?, doslova", len(nacti("texty.json")["oNas"]["odstavce"])),
         "poptávky": (r"Všech (\d+) poptávek", len(nacti("demo/poptavky.json"))),

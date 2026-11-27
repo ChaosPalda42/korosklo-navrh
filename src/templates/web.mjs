@@ -26,7 +26,7 @@ ${hero(ctx, {
   kod: t.fotka,
   nadpis: t.nadpis,
   perex: t.perex,
-  popisFotky: "Celoskleněné zábradlí u dřevěného schodiště",
+  popisFotky: "Celoskleněné zábradlí u venkovního schodiště",
   akce: [["kontakt.html", "Nezávazná poptávka", true], ["realizace/index.html", "Prohlédnout realizace", false]],
 })}
 ${fakta(t.fakta)}
@@ -47,8 +47,7 @@ ${fakta(t.fakta)}
 
 <section class="sekce sekce--plocha">
   <div class="obal">
-    ${hlavickaSekce("Co děláme", "Sklenářské práce na míru",
-      "Jedenáct druhů práce, které zvládneme od návrhu až po montáž. Všechno vyrábíme v Plzni.")}
+    ${hlavickaSekce("Co děláme", texty.sluzby.nadpis, texty.sluzby.perex)}
     <div class="mrizka mrizka--3">
       ${sluzby.filter((x) => x.fotky.length && !MIMO_UVOD.has(x.id)).slice(0, 6)
         .map((x) => kartaSluzba(ctx, x)).join("")}
@@ -131,7 +130,7 @@ ${hero(ctx, {
 })}
 <section class="sekce">
   <div class="obal">
-    ${hlavickaSekce("Co děláme", t.nadpis, t.perex)}
+    ${hlavickaSekce("Co děláme", t.nadpis)}
     <div class="mrizka mrizka--3">${sluzby.map((x) => kartaSluzba(ctx, x)).join("")}</div>
   </div>
 </section>
@@ -192,7 +191,7 @@ ${vyzva(ctx, { nadpis: `Potřebujete ${sluzba.zkratka.toLowerCase()}?`, kod: slu
 /* -------------------------------------------------------------- realizace */
 
 export function realizacePrehled(ctx) {
-  const { realizace, sluzbyPodleId } = ctx;
+  const { realizace, sluzbyPodleId, texty } = ctx;
   const kategorie = [...new Set(realizace.map((r) => r.kategorie))];
 
   const telo = `
@@ -218,7 +217,7 @@ ${hero(ctx, {
     <p class="hlaska" data-nic hidden style="margin-top:1.5rem">V téhle kategorii zatím nic nemáme.</p>
   </div>
 </section>
-${vyzva(ctx)}`;
+${vyzva(ctx, { nadpis: texty.realizace.vyzvaNadpis, text: texty.realizace.vyzvaText })}`;
 
   return {
     titulek: "Realizace",

@@ -2,33 +2,38 @@
 
 Ukázka: **https://chaospalda42.github.io/korosklo-navrh/**
 
-Všechny čtyři body jsme zapracovali. Tady je, co se kde změnilo.
+Všechny čtyři body jsou zapracované. Tady je, co se kde změnilo.
 
-## 1. Úvodní fotky — pryč s pergolou
+## 1. Úvodní fotka — pryč s pergolou
 
-Velká fotka na úvodní stránce je teď **celoskleněné zábradlí u dřevěného
-schodiště**. Pergolu jsme z úvodní stránky vzali i z výběru služeb a realizací,
-které se na ní ukazují — zůstává v seznamu služeb i v galerii realizací, kam
-patří, ale úvod ji už nemá.
+Velká fotka na úvodní stránce je **vaše fotka venkovního schodiště se
+skleněným zábradlím** z přílohy. Ořízli jsme ji tak, aby bylo vidět sklo,
+kování i madlo; celá fotka nám zůstala uložená, takže se dá kdykoli
+oříznout jinak. Metadata (místo a čas pořízení) jsme z ní smazali.
 
-Fotky z vaší přílohy k nám nedorazily. Zatím jsme sáhli po vašich fotkách
-zábradlí z galerie `korosklo.cz/nase-prace/`. Jakmile pošlete ty svoje,
-vyměníme je — je to práce na pět minut a můžete si je měnit i sama
-v administraci.
+Pergola zmizela i z výběru služeb a realizací na úvodní stránce. V seznamu
+služeb a v galerii realizací zůstává — jen už není to první, co návštěvník
+uvidí.
 
-## 2. Texty u formulářů
+## 2. Texty u kontaktních formulářů
 
-Oba vaše texty jsou na webu doslova:
+Obojí je na webu doslova podle vašich snímků:
 
-- **U formuláře poptávky** (pole *Zpráva*) je teď vaše nápověda
-  „Přibližte nám svou představu. Kde bude realizace probíhat…“.
-- **Ve výzvě k poptávce na konci stránek** je „Hledáte individuální řešení?“
-  s textem „Naše možnosti přesahují uvedenou nabídku…“.
+- **KF 1** (úvodní stránka dole): *„Přibližte nám svou představu. Kde bude
+  realizace probíhat…“* Tenhle text se ukazuje i na dalších stránkách,
+  kde není napsáno něco vlastního. Nadpis nad ním jsme změnili na
+  *„Napište nám, co potřebujete.“*, aby se slovo „představa“ neopakovalo
+  dvakrát pod sebou — klidně ho přepište.
+- **KF 2** (stránka Služby dole): *„Hledáte individuální řešení? / Naše
+  možnosti přesahují uvedenou nabídku…“*
+- Třetí text z vaší zprávy — *„Vaše představa. Naše zkušenosti.“* — jsme
+  dali **pod galerii realizací**, aby nepřišel nazmar. Pokud ho chcete mít
+  jinde, přesune se to za minutu.
 
-**A hlavně: oba se teď dají přepsat v administraci.** V *Textech na webu*
-k tomu přibyly dvě karty — *Výzva k poptávce na konci stránek* a
-*Služby — seznam*. Nahoře je vyhledávací políčko, takže stačí napsat kus věty
-a karta se najde.
+**A hlavně: všechny tři se teď dají přepsat v administraci.** V *Textech
+na webu* k tomu přibyly karty *Výzva k poptávce na konci stránek*,
+*Služby — nadpis a výzva* a *Realizace — výzva pod galerií*. Nahoře je
+vyhledávací políčko, takže stačí napsat kus věty a karta se najde.
 
 ## 3. Služby v patičce
 
@@ -36,21 +41,20 @@ V patičce dole je teď v sloupci **Služby všech jedenáct**, ne jen část.
 Vedle v sloupci *Web* zůstává odkaz *Všechny služby* na celý přehled
 a přibylo tam i *Recenze*.
 
-## 4. Přehled služeb bez dělení
+## 4. Jedenáct služeb a dělení na domácnosti a firmy
 
-Stránka *Služby* už nedělí práce na domácnosti a firmy — zábradlí i příčky
-se dělají v obojím, jak jste psala. Je to **jeden seznam všech jedenácti**
-služeb pod vaším nadpisem **Skleněná řešení na míru** a vaším odstavcem.
-Pod ním je výzva **Vaše představa. Naše zkušenosti.** s vaším textem.
-Dělení zmizelo i z administrace, kde u každé služby svítil štítek
-*Na míru* / *Pro firmy*.
+Sekce na úvodní stránce se jmenuje **Skleněná řešení na míru** a je pod ní
+váš odstavec („Specializujeme se na zakázkovou výrobu…“). Stejný nadpis nese
+i stránka se všemi službami.
 
-## Co potřebujeme od vás
+Dělení na *Zakázky na míru* a *Pro provozy a firmy* je pryč — je to jeden
+seznam všech jedenácti služeb, jak jste psala. Zmizelo i z administrace,
+kde u každé služby svítil štítek *Na míru* / *Pro firmy*.
 
-1. **Fotky z přílohy** — nedorazily k nám. Pošlete je prosím znovu,
-   ať je dáme na úvod podle vaší představy.
-2. **Video z velké montáže (jeřáb atd.)** — ano, dát se na web dá a dává
-   smysl: na velké montáži je vidět rozsah zakázek, které zvládnete. Navrhujeme ho umístit na
-   stránku *Realizace* nebo *Pro designéry a firmy* jako jednu ukázku,
-   ne na úvod, aby web zůstal rychlý. Pošlete prosím soubor (nebo odkaz,
-   pokud je na YouTube) a řekneme, jak dlouhé video se hodí.
+## Video z velké montáže
+
+Ano, dát se na web dá a dává smysl: na velké montáži je vidět rozsah
+zakázek, které zvládnete. Navrhujeme ho umístit na stránku *Realizace*
+nebo *Pro designéry a firmy* jako jednu ukázku, ne na úvod, aby web zůstal
+rychlý. Pošlete prosím soubor, nebo odkaz, pokud je video na YouTube —
+to je pro web i levnější, protože se nemusí načítat z vašeho hostingu.

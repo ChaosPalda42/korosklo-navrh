@@ -1,6 +1,7 @@
 {
  "01": {
   "kod": "01",
+  "zdroj": "web",
   "sirka": 1920,
   "vyska": 328,
   "orientace": "na sirku",
@@ -8,6 +9,7 @@
  },
  "02": {
   "kod": "02",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -15,6 +17,7 @@
  },
  "03": {
   "kod": "03",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -22,6 +25,7 @@
  },
  "04": {
   "kod": "04",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -29,6 +33,7 @@
  },
  "05": {
   "kod": "05",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -36,6 +41,7 @@
  },
  "06": {
   "kod": "06",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -43,6 +49,7 @@
  },
  "07": {
   "kod": "07",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -50,6 +57,7 @@
  },
  "08": {
   "kod": "08",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -57,6 +65,7 @@
  },
  "09": {
   "kod": "09",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -64,6 +73,7 @@
  },
  "10": {
   "kod": "10",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -71,6 +81,7 @@
  },
  "11": {
   "kod": "11",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -78,6 +89,7 @@
  },
  "12": {
   "kod": "12",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -85,6 +97,7 @@
  },
  "13": {
   "kod": "13",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -92,6 +105,7 @@
  },
  "14": {
   "kod": "14",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -99,6 +113,7 @@
  },
  "15": {
   "kod": "15",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -106,6 +121,7 @@
  },
  "16": {
   "kod": "16",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -113,6 +129,7 @@
  },
  "17": {
   "kod": "17",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -120,6 +137,7 @@
  },
  "18": {
   "kod": "18",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -127,6 +145,7 @@
  },
  "19": {
   "kod": "19",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -134,6 +153,7 @@
  },
  "20": {
   "kod": "20",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -141,6 +161,7 @@
  },
  "21": {
   "kod": "21",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -148,6 +169,7 @@
  },
  "22": {
   "kod": "22",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -155,6 +177,7 @@
  },
  "23": {
   "kod": "23",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -162,6 +185,7 @@
  },
  "24": {
   "kod": "24",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -169,6 +193,7 @@
  },
  "25": {
   "kod": "25",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -176,6 +201,7 @@
  },
  "26": {
   "kod": "26",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -183,6 +209,7 @@
  },
  "27": {
   "kod": "27",
+  "zdroj": "web",
   "sirka": 600,
   "vyska": 800,
   "orientace": "na vysku",
@@ -190,6 +217,7 @@
  },
  "28": {
   "kod": "28",
+  "zdroj": "web",
   "sirka": 1440,
   "vyska": 1920,
   "orientace": "na vysku",
@@ -197,6 +225,7 @@
  },
  "29": {
   "kod": "29",
+  "zdroj": "web",
   "sirka": 1178,
   "vyska": 884,
   "orientace": "na sirku",
@@ -204,6 +233,7 @@
  },
  "30": {
   "kod": "30",
+  "zdroj": "web",
   "sirka": 1440,
   "vyska": 1920,
   "orientace": "na vysku",
@@ -211,6 +241,7 @@
  },
  "31": {
   "kod": "31",
+  "zdroj": "web",
   "sirka": 1440,
   "vyska": 1920,
   "orientace": "na vysku",
@@ -218,6 +249,7 @@
  },
  "32": {
   "kod": "32",
+  "zdroj": "web",
   "sirka": 1440,
   "vyska": 1920,
   "orientace": "na vysku",
@@ -225,6 +257,7 @@
  },
  "33": {
   "kod": "33",
+  "zdroj": "web",
   "sirka": 1440,
   "vyska": 1920,
   "orientace": "na vysku",
@@ -232,9 +265,18 @@
  },
  "34": {
   "kod": "34",
+  "zdroj": "web",
   "sirka": 1440,
   "vyska": 1920,
   "orientace": "na vysku",
   "barva": "#8e8e88"
+ },
+ "35": {
+  "kod": "35",
+  "zdroj": "od-klientky",
+  "sirka": 3200,
+  "vyska": 5112,
+  "orientace": "na vysku",
+  "barva": "#565653"
  }
 }

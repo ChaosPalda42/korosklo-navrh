@@ -1,6 +1,7 @@
 """Příprava fotek realizací pro web.
 
-Ze `zdroje/fotky-ze-stareho-webu/NN-*.jpeg|png` udělá pro každý kód NN:
+Ze `zdroje/fotky-ze-stareho-webu/NN-*.jpeg|png` a `zdroje/fotky-od-klientky/`
+udělá pro každý kód NN:
 
   src/assets/img/foto/NN-k-400.webp   karta  (ořez 3:2, 400 px)
   src/assets/img/foto/NN-k-800.webp   karta  (ořez 3:2, 800 px)
@@ -22,7 +23,12 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 KOREN = Path(__file__).resolve().parent.parent
-ZDROJ = KOREN / "zdroje" / "fotky-ze-stareho-webu"
+# Odkud fotka je, se nese až do předávky: klientka má právo vědět, co je
+# z jejího webu a co nám poslala sama.
+ZDROJE = {
+    "web": KOREN / "zdroje" / "fotky-ze-stareho-webu",
+    "od-klientky": KOREN / "zdroje" / "fotky-od-klientky",
+}
 CIL = KOREN / "src" / "assets" / "img" / "foto"
 SOUPIS = KOREN / "data" / "fotky.json"
 
@@ -56,7 +62,7 @@ def prumerna_barva(im: Image.Image) -> str:
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
-def zpracuj(cesta: Path) -> dict:
+def zpracuj(cesta: Path, zdroj: str) -> dict:
     k = kod(cesta)
     im = ImageOps.exif_transpose(Image.open(cesta)).convert("RGB")
     s, v = im.size
@@ -73,6 +79,7 @@ def zpracuj(cesta: Path) -> dict:
 
     return {
         "kod": k,
+        "zdroj": zdroj,
         "sirka": s,
         "vyska": v,
         "orientace": "na vysku" if v > s else "na sirku",
@@ -81,16 +88,21 @@ def zpracuj(cesta: Path) -> dict:
 
 
 def main() -> int:
-    if not ZDROJ.is_dir():
-        print(f"chybí {ZDROJ}", file=sys.stderr)
+    if not ZDROJE["web"].is_dir():
+        print(f"chybí {ZDROJE['web']}", file=sys.stderr)
         return 1
     CIL.mkdir(parents=True, exist_ok=True)
 
-    soubory = sorted(p for p in ZDROJ.iterdir() if kod(p) and p.suffix.lower() in {".jpeg", ".jpg", ".png"})
     soupis = {}
-    for cesta in soubory:
-        zaznam = zpracuj(cesta)
-        soupis[zaznam["kod"]] = zaznam
+    for zdroj, slozka in ZDROJE.items():
+        if not slozka.is_dir():
+            continue
+        soubory = sorted(p for p in slozka.iterdir()
+                         if kod(p) and p.suffix.lower() in {".jpeg", ".jpg", ".png"})
+        for cesta in soubory:
+            zaznam = zpracuj(cesta, zdroj)
+            soupis[zaznam["kod"]] = zaznam
+    soupis = dict(sorted(soupis.items()))
 
     SOUPIS.write_text(json.dumps(soupis, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"zpracováno fotek: {len(soupis)} → {CIL.relative_to(KOREN)} ({len(soupis) * 4} souborů)")

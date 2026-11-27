@@ -381,13 +381,23 @@ const TEXTY_SKUPINY = [
     ],
   },
   {
-    nazev: "Služby — seznam",
+    nazev: "Služby — nadpis a výzva",
     kam: "sluzby/index.html",
     pole: [
-      { cesta: "sluzby.nadpis", nazev: "Nadpis nad seznamem", druh: "text" },
-      { cesta: "sluzby.perex", nazev: "Odstavec nad seznamem", druh: "textarea" },
+      { cesta: "sluzby.nadpis", nazev: "Nadpis nad službami", druh: "text",
+        napoveda: "Je na úvodní stránce i nad seznamem všech služeb." },
+      { cesta: "sluzby.perex", nazev: "Odstavec pod nadpisem", druh: "textarea",
+        napoveda: "Ukazuje se na úvodní stránce, aby se na stránce Služby neopakoval." },
       { cesta: "sluzby.vyzvaNadpis", nazev: "Nadpis výzvy pod seznamem", druh: "text" },
       { cesta: "sluzby.vyzvaText", nazev: "Text výzvy pod seznamem", druh: "textarea" },
+    ],
+  },
+  {
+    nazev: "Realizace — výzva pod galerií",
+    kam: "realizace/index.html",
+    pole: [
+      { cesta: "realizace.vyzvaNadpis", nazev: "Nadpis výzvy", druh: "text" },
+      { cesta: "realizace.vyzvaText", nazev: "Text výzvy", druh: "textarea" },
     ],
   },
   {
@@ -433,8 +443,8 @@ const TEXTY_SKUPINY = [
     pole: [
       { cesta: "vyzva.nadpis", nazev: "Nadpis", druh: "text" },
       { cesta: "vyzva.text", nazev: "Text", druh: "textarea",
-        napoveda: "Opakuje se na konci většiny stránek. U detailu služby, realizace "
-          + "a na seznamu služeb má výzva svůj vlastní text." },
+        napoveda: "Opakuje se na konci většiny stránek. Seznam služeb, galerie realizací "
+          + "a detail služby mají vlastní text o kousek výš." },
     ],
   },
 ];

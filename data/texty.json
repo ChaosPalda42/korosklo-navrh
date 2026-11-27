@@ -1,6 +1,6 @@
 {
   "uvod": {
-    "fotka": "10",
+    "fotka": "35",
     "nadpis": "Sklo na míru pro domy, interiéry i firmy",
     "perex": "Rodinné sklenářství v Plzni. Od roku 1995 navrhujeme, vyrábíme a montujeme skleněná zábradlí, sprchové kouty, příčky, obklady a zasklení pergol. Vlastní výroba, jeden tým od zaměření po montáž.",
     "fakta": [
@@ -45,12 +45,16 @@
     ]
   },
   "vyzva": {
-    "nadpis": "Hledáte individuální řešení?",
-    "text": "Naše možnosti přesahují uvedenou nabídku. Rádi s vámi probereme vaše požadavky a navrhneme řešení na míru vašim představám."
+    "nadpis": "Napište nám, co potřebujete.",
+    "text": "Přibližte nám svou představu. Kde bude realizace probíhat, jaké řešení si přejete a jaké jsou přibližné rozměry? Pokud již máte představu o designu, barvě nebo kování, dejte nám vědět. Fotografie prostoru či inspirace nám pomohou lépe porozumět vašim požadavkům."
   },
   "sluzby": {
     "nadpis": "Skleněná řešení na míru",
     "perex": "Specializujeme se na zakázkovou výrobu a realizaci skleněných prvků pro interiéry i exteriéry. Poskytujeme komplexní služby od odborného poradenství a zaměření přes výrobu až po profesionální montáž. Důraz klademe na kvalitu, bezpečnost, moderní design a precizní zpracování.",
+    "vyzvaNadpis": "Hledáte individuální řešení?",
+    "vyzvaText": "Naše možnosti přesahují uvedenou nabídku. Rádi s vámi probereme vaše požadavky a navrhneme řešení na míru vašim představám."
+  },
+  "realizace": {
     "vyzvaNadpis": "Vaše představa. Naše zkušenosti.",
     "vyzvaText": "Máte specifické požadavky nebo hledáte nestandardní skleněné řešení? Rádi s vámi probereme váš projekt a navrhneme individuální řešení s ohledem na design, funkčnost a technické možnosti."
   },
@@ -133,7 +137,7 @@
   "kontakt": {
     "nadpis": "Napište nám, co potřebujete",
     "perex": "Stačí přibližné rozměry a fotka místa. Ozveme se do dvou pracovních dnů a řekneme, jestli to jde, jak a za kolik. Poptávka je nezávazná a zdarma.",
-    "napoveda": "Přibližte nám svou představu. Kde bude realizace probíhat, jaké řešení si přejete a jaké jsou přibližné rozměry? Pokud již máte představu o designu, barvě nebo kování, dejte nám vědět. Fotografie prostoru či inspirace nám pomohou lépe porozumět vašim požadavkům."
+    "napoveda": "Pomůže nám: kde to je (město), co to má být, přibližné rozměry a jestli už máte představu o kování nebo barvě. Fotka místa je lepší než tři odstavce popisu."
   },
   "gdpr": {
     "nadpis": "Ochrana osobních údajů",
