@@ -87,9 +87,14 @@ export function galerie(ctx, kody, popis) {
   return `<div class="galerie" data-galerie>${dlazdice}</div>${plne}`;
 }
 
-/** Výzva k poptávce na konci stránky. */
-export function vyzva(ctx, { nadpis = "Máte představu? Napište nám.", text = "Stačí přibližné rozměry a fotka místa. Ozveme se do dvou pracovních dnů s cenou i termínem.", kod = "29", cil = "kontakt.html" } = {}) {
+/** Výzva k poptávce na konci stránky. Nadpis i text jsou v datech
+ *  (`texty.vyzva`), aby se daly přepsat v administraci; stránka si je
+ *  může přebít vlastními. */
+export function vyzva(ctx, { nadpis, text, kod = "29", cil = "kontakt.html" } = {}) {
   const s = ctx.stranka;
+  const v = ctx.texty.vyzva;
+  nadpis = nadpis ?? v.nadpis;
+  text = text ?? v.text;
   return `
 <section class="sekce vyzva">
   <div class="vyzva__foto">${fotkaKarta(s, kod, "", { sizes: "100vw" })}</div>

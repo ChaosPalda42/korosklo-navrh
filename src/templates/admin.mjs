@@ -381,6 +381,16 @@ const TEXTY_SKUPINY = [
     ],
   },
   {
+    nazev: "Služby — seznam",
+    kam: "sluzby/index.html",
+    pole: [
+      { cesta: "sluzby.nadpis", nazev: "Nadpis nad seznamem", druh: "text" },
+      { cesta: "sluzby.perex", nazev: "Odstavec nad seznamem", druh: "textarea" },
+      { cesta: "sluzby.vyzvaNadpis", nazev: "Nadpis výzvy pod seznamem", druh: "text" },
+      { cesta: "sluzby.vyzvaText", nazev: "Text výzvy pod seznamem", druh: "textarea" },
+    ],
+  },
+  {
     nazev: "O nás",
     kam: "o-nas.html",
     pole: [
@@ -415,6 +425,16 @@ const TEXTY_SKUPINY = [
       { cesta: "kontakt.perex", nazev: "Úvodní odstavec", druh: "textarea" },
       { cesta: "kontakt.napoveda", nazev: "Nápověda u formuláře", druh: "textarea",
         napoveda: "Co má zákazník napsat, aby se dala rovnou udělat nabídka." },
+    ],
+  },
+  {
+    nazev: "Výzva k poptávce na konci stránek",
+    kam: "index.html",
+    pole: [
+      { cesta: "vyzva.nadpis", nazev: "Nadpis", druh: "text" },
+      { cesta: "vyzva.text", nazev: "Text", druh: "textarea",
+        napoveda: "Opakuje se na konci většiny stránek. U detailu služby, realizace "
+          + "a na seznamu služeb má výzva svůj vlastní text." },
     ],
   },
 ];
@@ -591,8 +611,8 @@ export function sluzby(ctx) {
 
   const radky = seznam.map((s, i) => {
     const hlavni = `<strong>${h(s.nazev)}</strong>`
-      + `<span class="tabulka__pod">${h(s.vetev === "firmy" ? "Pro firmy" : "Na míru")}`
-      + ` · ${s.fotky.length ? sMnoznym(s.fotky.length, ["fotka", "fotky", "fotek"]) : "bez fotek"}</span>`;
+      + `<span class="tabulka__pod">`
+      + `${s.fotky.length ? sMnoznym(s.fotky.length, ["fotka", "fotky", "fotek"]) : "bez fotek"}</span>`;
     const vedle = `<span class="odznak odznak--bez">${i + 1}. v pořadí</span>`
       + `<a class="tl tl--maly" href="${odkaz(stranka, `sluzby/${s.id}.html`)}" target="_blank" rel="noopener">Na webu</a>`;
 

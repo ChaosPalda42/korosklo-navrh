@@ -8,20 +8,25 @@ import { hero, fakta, hlavickaSekce, kartaSluzba, kartaRealizace, galerie, vyzva
 import { prumer, pocty, naWeb } from "../lib/recenze.mjs";
 import { sluzba as sluzbaData, recenzeNaWebu } from "./seo.mjs";
 
+/* Na domovskou stránku pergola nepatří — manžel majitelky ji tam nechce
+   (zpráva klientky 28. 11. 2026). Služba i realizace zůstávají, jen se
+   nepropisují do výběru na úvodu. */
+const MIMO_UVOD = new Set(["zasklivani-pergol"]);
+
 /* ------------------------------------------------------------------ úvod */
 
 export function uvod(ctx) {
   const { texty, sluzby, realizace, sluzbyPodleId } = ctx;
   const t = texty.uvod;
   const s = ctx.stranka;
-  const vybrane = realizace.slice(0, 6);
+  const vybrane = realizace.filter((r) => !MIMO_UVOD.has(r.kategorie)).slice(0, 6);
 
   const telo = `
 ${hero(ctx, {
   kod: t.fotka,
   nadpis: t.nadpis,
   perex: t.perex,
-  popisFotky: "Zasklená pergola u rodinného domu",
+  popisFotky: "Celoskleněné zábradlí u dřevěného schodiště",
   akce: [["kontakt.html", "Nezávazná poptávka", true], ["realizace/index.html", "Prohlédnout realizace", false]],
 })}
 ${fakta(t.fakta)}
@@ -45,7 +50,8 @@ ${fakta(t.fakta)}
     ${hlavickaSekce("Co děláme", "Sklenářské práce na míru",
       "Jedenáct druhů práce, které zvládneme od návrhu až po montáž. Všechno vyrábíme v Plzni.")}
     <div class="mrizka mrizka--3">
-      ${sluzby.filter((x) => x.fotky.length).slice(0, 6).map((x) => kartaSluzba(ctx, x)).join("")}
+      ${sluzby.filter((x) => x.fotky.length && !MIMO_UVOD.has(x.id)).slice(0, 6)
+        .map((x) => kartaSluzba(ctx, x)).join("")}
     </div>
     <p style="margin-top:2rem"><a class="tl tl--tichy" href="${odkaz(s, "sluzby/index.html")}">Všech ${sluzby.length} služeb</a></p>
   </div>
@@ -54,7 +60,7 @@ ${fakta(t.fakta)}
 <section class="sekce">
   <div class="obal">
     ${hlavickaSekce("Realizace", "Vybrané zakázky",
-      "Zábradlí, sprchové kouty, příčky i zasklené pergoly. Fotografie jsou z našich realizací.")}
+      "Zábradlí, sprchové kouty, příčky i skleněné obklady. Fotografie jsou z našich realizací.")}
     <div class="mrizka mrizka--3">
       ${vybrane.map((r) => kartaRealizace(ctx, r, sluzbyPodleId)).join("")}
     </div>
@@ -112,9 +118,8 @@ ${vyzva(ctx)}`;
 /* ---------------------------------------------------------------- služby */
 
 export function sluzbyPrehled(ctx) {
-  const { sluzby } = ctx;
-  const naMiru = sluzby.filter((x) => x.vetev === "na-miru");
-  const firmy = sluzby.filter((x) => x.vetev === "firmy");
+  const { sluzby, texty } = ctx;
+  const t = texty.sluzby;
 
   const telo = `
 ${hero(ctx, {
@@ -126,17 +131,11 @@ ${hero(ctx, {
 })}
 <section class="sekce">
   <div class="obal">
-    ${hlavickaSekce("Zakázky na míru", "Pro domy, byty a interiéry")}
-    <div class="mrizka mrizka--3">${naMiru.map((x) => kartaSluzba(ctx, x)).join("")}</div>
+    ${hlavickaSekce("Co děláme", t.nadpis, t.perex)}
+    <div class="mrizka mrizka--3">${sluzby.map((x) => kartaSluzba(ctx, x)).join("")}</div>
   </div>
 </section>
-<section class="sekce sekce--plocha">
-  <div class="obal">
-    ${hlavickaSekce("Pro provozy a firmy", "Vybavení obchodů a provozoven")}
-    <div class="mrizka mrizka--3">${firmy.map((x) => kartaSluzba(ctx, x)).join("")}</div>
-  </div>
-</section>
-${vyzva(ctx, { nadpis: "Nenašli jste svoji práci?", text: "Sklenářské práce děláme i mimo tenhle seznam. Zavolejte a řekneme vám, jestli to jde." })}`;
+${vyzva(ctx, { nadpis: t.vyzvaNadpis, text: t.vyzvaText })}`;
 
   return {
     titulek: "Služby",
