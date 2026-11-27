@@ -256,3 +256,25 @@ Pro klientku sepsáno v `data/demo/ZMENY-PODLE-ZPRAVY-28-11.md`.
 
 Otevřené: fotky z přílohy (nedorazily) a video z velké montáže — doporučeno
 na Realizace nebo Pro designéry, ne na úvod. Čeká se na soubor nebo odkaz.
+
+## 28. 11. 2026 (podruhé) — dorazily přílohy klientky
+
+Michael doplnil `fwdpipomnkyweb.zip` (5 souborů). Snímky změnily výklad
+bodu 2: **KF 1 je výzva na konci úvodní stránky**, **KF 2 výzva pod
+seznamem služeb** — ne nápověda u pole Zpráva, jak jsme odhadli ze
+samotného textu. Opraveno v b64880d:
+
+- `texty.vyzva` = KF 1 (nadpis „Napište nám, co potřebujete.“, aby se
+  „představa“ neopakovala), `texty.sluzby.vyzva*` = KF 2,
+  `texty.realizace.vyzva*` = třetí text („Vaše představa. Naše
+  zkušenosti.“) pod galerií realizací. `kontakt.napoveda` zpátky původní.
+- Snímek „11 služeb“ je sekce *Co děláme* na úvodní stránce → nese nadpis
+  a odstavec od klientky; stránka Služby má stejný nadpis bez odstavce.
+- Fotka z přílohy (IMG_3355.HEIC) je nová úvodní fotka, kód 35. Ořez
+  3200×5112+0+600 na madlo a kování, metadata smazána, originál
+  v `zdroje/fotky-od-klientky/puvodni/`.
+- `tools/fotky.py` čte dvě složky zdrojů a píše do `fotky.json` pole
+  `zdroj`; brána `test_predavka` počítá zvlášť fotky z jejího webu (34)
+  a od klientky (1), aby předávka nemohla tvrdit, že je všechno z galerie.
+
+Otevřené: video z velké montáže (čeká se na soubor nebo odkaz na YouTube).
