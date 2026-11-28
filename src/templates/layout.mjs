@@ -81,7 +81,8 @@ export function patka(ctx) {
           ${h(site.firma)}<br>
           ${h(a.ulice)}<br>${h(a.psc)} ${h(a.mesto)}<br>
           <br>
-          IČO ${h(site.ic)} · DIČ ${h(site.dic)}
+          IČO ${h(site.ic)}<br>
+          DIČ ${h(site.dic)}
         </address>
       </div>
       ${sloupec("Služby", sluzby.map((s) => [`sluzby/${s.id}.html`, s.nazev]))}
