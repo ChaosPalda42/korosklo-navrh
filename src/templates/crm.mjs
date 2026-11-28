@@ -146,7 +146,8 @@ function adresaKlienta(k) {
   const radky = [`<strong>${h(k.jmeno)}</strong>`];
   if (k.ulice) radky.push(h(k.ulice));
   if (k.mesto) radky.push(`${h(k.psc)} ${h(k.mesto)}`);
-  if (k.ico) radky.push(`IČ ${h(k.ico)}${k.dic ? ` · DIČ ${h(k.dic)}` : ""}`);
+  if (k.ico) radky.push(`IČ ${h(k.ico)}`);
+  if (k.dic) radky.push(`DIČ ${h(k.dic)}`);
   return radky.join("<br>");
 }
 
@@ -156,7 +157,7 @@ function znackaDodavatele(ctx) {
   const a = site.adresa ?? {};
   return `<img src="${odkaz(stranka, "assets/img/logo.svg")}" width="1049" height="348" alt="${h(site.znacka)}">
       ${h(site.firma)}<br>${h(a.ulice)}<br>${h(a.psc)} ${h(a.mesto)}<br>
-      IČ ${h(site.ic)} · DIČ ${h(site.dic)}`;
+      IČ ${h(site.ic)}<br>DIČ ${h(site.dic)}`;
 }
 
 /* --------------------------------------------------------- přehled (CRM) */
