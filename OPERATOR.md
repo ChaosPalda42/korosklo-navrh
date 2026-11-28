@@ -301,3 +301,8 @@ připravilo místo, které se zaplní jedním políčkem v administraci.
   držené místo vidí jen ukázka.
 
 Otevřené: soubor nebo odkaz na video od klientky.
+
+### Rozhodnutí 28. 11. 2026
+
+Michael: *„Stačí Realizace.“* Místo pro video zůstává jen na stránce
+*Realizace*, na *Pro designéry a firmy* se nepřidává.
