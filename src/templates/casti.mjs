@@ -12,16 +12,21 @@ import { rozpoznej } from "../lib/video.mjs";
  *  všechny na výšku a ve vysoké dlaždici vedle textu se skoro neořezávají;
  *  pod textem by se z nich viděl jen pruh přes střed. Hlídá to
  *  `tests/test_hero.py`. */
-export function hero(ctx, { kod, kody = [], nadpis, perex, akce = [], kratky = false, pul = false, popisFotky = "" }) {
+export function hero(ctx, { kod, kody = [], nadpis, perex, akce = [], kratky = false, pul = false, znak = false, popisFotky = "" }) {
   const s = ctx.stranka;
   const pozadi = kody.length
     ? `<div class="hero__foto hero__foto--kolaz">${kody.map((k) =>
         // Plná fotka, ne ořez z karty: dlaždice je vysoká a ořez 3:2 by z fotky
         // na výšku nechal jen pruh přes střed. Ořezat si ji smí až CSS.
         `<div class="hero__dilek">${fotkaPlna(s, k, "", ctx.fotky, { sizes: "(max-width: 40rem) 50vw, 25vw", lazy: false })}</div>`).join("")}</div>`
+    : znak
+      ? `<div class="hero__znak" aria-hidden="true">
+           <span class="hero__zar"></span>
+           <img src="${koren(s)}assets/img/znacka.webp" width="303" height="337" alt="">
+         </div>`
     : kod ? `<div class="hero__foto">${fotkaHero(s, kod, popisFotky)}</div>` : "";
   return `
-<section class="hero${kratky ? " hero--kratky" : ""}${kody.length && pul ? " hero--pul" : ""}">
+<section class="hero${kratky ? " hero--kratky" : ""}${kody.length && pul ? " hero--pul" : ""}${znak ? " hero--znak" : ""}">
   ${pozadi}
   <div class="obal hero__obsah">
     <div class="tabule odlesk hero__panel">

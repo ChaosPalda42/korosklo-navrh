@@ -736,3 +736,41 @@ html[data-uvod="ano"] .uvod {
 }
 @keyframes uvod-slovo { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes uvod-zmizi { to { opacity: 0; visibility: hidden; } }
+
+/* ---- hero bez fotky: značka ze skla (zkouška 30. 11., nenasazeno) */
+.hero--znak {
+  background:
+    radial-gradient(85% 70% at 70% 38%, rgba(104, 150, 180, 0.26), transparent 62%),
+    radial-gradient(130% 100% at 6% 100%, #131c23, var(--noc) 72%);
+}
+.hero--znak .hero__panel {
+  background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
+  padding-left: 0; padding-right: 0; max-width: 40rem;
+}
+.hero--znak .hero__panel::before { display: none; }
+.hero__znak { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* šikmý pruh světla přes celou plochu, jako odlesk na tabuli */
+.hero__znak::after {
+  content: ""; position: absolute; top: -40%; left: 18%; width: 34%; height: 180%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(190, 220, 240, 0.07) 45%, transparent);
+}
+.hero__zar {
+  position: absolute; right: 2%; top: 46%; width: 46rem; height: 46rem;
+  transform: translate(28%, -50%);
+  background: radial-gradient(circle, rgba(130, 180, 210, 0.24), transparent 62%);
+}
+.hero__znak img {
+  position: absolute; right: clamp(-4rem, 1vw, 4rem); bottom: 7%;
+  height: min(80%, 34rem); width: auto;
+  filter: drop-shadow(0 1.5rem 3.5rem rgba(0, 0, 0, 0.55));
+}
+@media (max-width: 56rem) {
+  .hero__znak img { right: -6%; bottom: auto; top: 3%; height: min(33%, 14rem); opacity: 0.55; }
+  .hero__zar { width: 22rem; height: 22rem; top: 16%; }
+  /* text musí zůstat čitelný i přes značku */
+  .hero--znak .hero__znak::before {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 68%;
+    background: linear-gradient(to top, var(--noc) 30%, transparent);
+  }
+}
