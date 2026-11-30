@@ -333,3 +333,22 @@ Video z montáže v zásilce je zmenšená kopie z chatu: 464 × 832, 60 fps,
 zůstává držené.
 
 Pro klientku sepsáno v `data/demo/ZMENY-PODLE-FOTEK-30-11.md`.
+
+## 30. 11. 2026 — varianta hera bez fotek (větev, nenasazeno)
+
+Michael: „Můžeme tam zkusit použít to jejich logo.. Ale nenasazuj to do
+ukázky prosím, jen screenshot bych jim poslal.“ Hotovo na větvi
+**`navrh/hero-znacka`** (commit `e750cc8`), `main` zůstává na koláži.
+
+Varianta: místo koláže stojí na úvodní obrazovce značka klientky velká
+vpravo, tmavé sklo se šikmým odleskem, textový panel bez rámečku. Na
+mobilu se značka zmenší do pravého horního rohu a ztlumí, pod ní je
+stínítko, aby perex zůstal čitelný.
+
+Přepíná se **daty, ne kódem**: `uvod.kolaz: []` + `znak: true` v
+`src/templates/web.mjs`. Brány na koláž (`tests/test_hero.py`) proto mají
+`skipif` na prázdnou koláž — sada je zelená v obou podobách.
+
+Pozor: `znacka.webp` je rastr 303 × 337, takže přes 530 px výšky už se
+táhne. Kdyby se varianta nasazovala, chce to značku ve vektoru nebo větší
+rastr od klientky.
