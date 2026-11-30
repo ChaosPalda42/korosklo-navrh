@@ -29,7 +29,10 @@ ${hero(ctx, {
   // se vrátí k jedné fotce (`uvod.fotka`), nic jiného se měnit nemusí.
   kody: t.kolaz ?? [],
   pul: true,
-  znak: true,
+  // Druhá podoba hera pro klientku: místo fotek její značka ze skla. Přepíná
+  // se daty (`uvod.znak`), aby stačil druhý build téhož zdroje — viz VARIANTA
+  // v build.mjs a brána tests/test_varianta.py.
+  znak: t.znak === true,
   nadpis: t.nadpis,
   perex: t.perex,
   popisFotky: "Celoskleněné zábradlí u venkovního schodiště",

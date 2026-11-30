@@ -29,6 +29,12 @@ jobs:
           node build.mjs
       - name: Akceptační testy a brány
         run: uv run pytest -q
+      - name: Postavit obě adresy ukázky
+        # Testy si do out/web sahají; druhý build musí jít až po tom prvním,
+        # protože ten maže celé out/web i s variantou.
+        run: |
+          node build.mjs
+          VARIANTA=znacka node build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

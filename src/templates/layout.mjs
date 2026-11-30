@@ -42,10 +42,22 @@ export function hlavicka(ctx) {
 </header>`;
 }
 
-/** Pruh „tohle je ukázka" nad hlavičkou. */
+/** Pruh „tohle je ukázka" nad hlavičkou.
+ *
+ *  Ukázka stojí na dvou adresách, které se liší jen úvodní obrazovkou (fotky
+ *  od klientky / její značka — viz VARIANTA v `build.mjs`). Pruh proto říká,
+ *  na které z nich člověk je, a vede na tu druhou: jinak si je klientka
+ *  poplete a nepozná, co porovnává. Rozhodnuto 30. 11. 2026 (Michael:
+ *  „nasaď to vedle"), hlídá `tests/test_varianta.py`. */
 export function pruhUkazky(ctx) {
+  const z = koren(ctx.stranka);
+  const crm = `<a href="${odkaz(ctx.stranka, "administrace/index.html")}">ukázka administrace a CRM</a>`;
+  // první položka je ta, na které člověk zrovna je, druhá vede na tu druhou
+  const druha = ctx.varianta === "znacka"
+    ? `podoba s logem · <a href="${z}../index.html">podoba s fotkami</a>`
+    : `podoba s fotkami · <a href="${z}znacka/index.html">podoba s logem</a>`;
   return `<div class="pruh-ukazky">Ukázka nového webu pro ${h(ctx.site.firma)} — `
-    + `<a href="${odkaz(ctx.stranka, "administrace/index.html")}">ukázka administrace a CRM</a></div>`;
+    + `${druha} · ${crm}</div>`;
 }
 
 /** Patička. */

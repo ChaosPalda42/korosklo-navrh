@@ -36,6 +36,23 @@ Fotkám jsme smazali metadata, takže v nich nezůstalo místo ani čas
 pořízení. Fotka venkovního schodiště, kterou jste poslala 28. 11.,
 zůstává uložená jako záloha.
 
+## Druhá podoba úvodní obrazovky — s vaším logem
+
+Zkusili jsme ještě druhou možnost: místo fotek stojí na úvodní obrazovce
+vaše značka, velká, na tmavém skle. Obě podoby jsou vedle sebe, ať si je
+můžete proklikat a porovnat:
+
+- **s fotkami** — https://chaospalda42.github.io/korosklo-navrh/
+- **s logem** — https://chaospalda42.github.io/korosklo-navrh/znacka/
+
+Nahoře v pruhu je u obou odkaz na tu druhou, takže se mezi nimi dá
+přepínat kliknutím. Zbytek webu je v obou úplně stejný.
+
+Na čem to stojí: podoba s fotkami ukáže vaši práci hned na první
+obrazovce. Podoba s logem je čistší a nestojí na fotkách z mobilu, ale
+práci na ní návštěvník uvidí až po odrolování. Řekněte, která se vám
+líbí víc.
+
 ## Co od vás ještě potřebujeme
 
 **Video z velké montáže v původní kvalitě.** To, které dorazilo v balíku,
@@ -46,3 +63,7 @@ by bylo rozmazané.
 Pošlete prosím originál přímo z telefonu — přes AirDrop, iCloud nebo
 Úschovnu. Přes chatovou aplikaci (WhatsApp, Messenger) to nejde, ta soubor
 vždycky zmenší.
+
+**Logo ve větším** — jen pokud si vyberete podobu s logem. To, co máme, je
+malý obrázek a přes půl obrazovky je trochu měkký. Nejlépe ve vektoru (AI,
+EPS, PDF nebo SVG) od toho, kdo vám značku dělal.

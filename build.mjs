@@ -15,7 +15,17 @@ import { stavFaktury } from "./src/lib/faktura.mjs";
 import { sitemap, proRoboty } from "./src/templates/seo.mjs";
 
 const KOREN = dirname(fileURLToPath(import.meta.url));
-const VEN = join(KOREN, "out", "web");
+/** Druhá podoba ukázky pro klientku: `VARIANTA=znacka node build.mjs` postaví
+ *  tentýž web ještě jednou do `out/web/znacka/`, jen s úvodním herem bez fotek.
+ *  Je to jeden build navíc nad týmiž daty, ne druhá větev kódu — rozhodnutí
+ *  z 30. 11. 2026 (Michael: „nasaď to vedle"). Hlídá `tests/test_varianta.py`.
+ *  Druhý build musí běžet až po tom prvním: ten maže celé `out/web`. */
+const VARIANTY = ["znacka"];
+const VARIANTA = process.env.VARIANTA ?? "";
+if (VARIANTA && !VARIANTY.includes(VARIANTA)) {
+  throw new Error(`neznámá varianta "${VARIANTA}"; znám jen: ${VARIANTY.join(", ")}`);
+}
+const VEN = VARIANTA ? join(KOREN, "out", "web", VARIANTA) : join(KOREN, "out", "web");
 
 /** Den, ke kterému je ukázka postavená (schůzka s klientkou). */
 const DNES = "2026-11-11";
@@ -34,6 +44,12 @@ const sluzby = nacti("sluzby.json");
 const realizace = nacti("realizace.json");
 const fotky = nacti("fotky.json");
 const texty = nacti("texty.json");
+
+/* Varianta se značkou stojí na týchž datech, jen úvodní hero je bez fotek. */
+if (VARIANTA === "znacka") {
+  texty.uvod.kolaz = [];
+  texty.uvod.znak = true;
+}
 
 /* Vymyšlená data pro ukázku administrace a CRM — viz data/demo/CO-JE-VYMYSLENE.md */
 const demo = {
@@ -62,6 +78,7 @@ const sluzbyPodleId = Object.fromEntries(sluzby.map((x) => [x.id, x]));
 const zaklad = {
   site, sluzby, realizace, fotky, texty, sluzbyPodleId,
   demo, pocty: demo.pocty, dnes: DNES, recenze: demo.recenze, ukazka: UKAZKA,
+  varianta: VARIANTA,
 };
 
 /** Veřejný web: [cesta, funkce] */
@@ -148,24 +165,29 @@ function hlavni() {
     bajtu += Buffer.byteLength(html);
   }
 
-  /* robots.txt — ukázka se nemá indexovat, ostrý web ano.
-     Sitemapu a llms.txt dostanou roboti až na ostrém webu, ale v ukázce
-     ty soubory existují, aby je bylo vidět. */
-  zapis("robots.txt", UKAZKA
-    ? "# Ukázka nového webu — do vyhledávačů nepatří.\nUser-agent: *\nDisallow: /\n"
-    : "User-agent: *\nAllow: /\nDisallow: /administrace/\n\n"
-      + `Sitemap: ${site.web}/sitemap.xml\n`);
+  /* Soubory pro roboty dělá jen hlavní build: varianta je tentýž web
+     ještě jednou o patro níž a vlastní robots.txt ani sitemapu nemá co
+     hlásit. Indexování brání meta robots na každé stránce (UKAZKA). */
+  if (!VARIANTA) {
+    /* robots.txt — ukázka se nemá indexovat, ostrý web ano.
+       Sitemapu a llms.txt dostanou roboti až na ostrém webu, ale v ukázce
+       ty soubory existují, aby je bylo vidět. */
+    zapis("robots.txt", UKAZKA
+      ? "# Ukázka nového webu — do vyhledávačů nepatří.\nUser-agent: *\nDisallow: /\n"
+      : "User-agent: *\nAllow: /\nDisallow: /administrace/\n\n"
+        + `Sitemap: ${site.web}/sitemap.xml\n`);
 
-  // mapa webu pro vyhledávače
-  zapis("sitemap.xml", sitemap(site, stranky.map(([c]) => c), DNES));
+    // mapa webu pro vyhledávače
+    zapis("sitemap.xml", sitemap(site, stranky.map(([c]) => c), DNES));
 
-  // strojově čitelný souhrn webu pro jazykové modely a asistenty (GEO)
-  zapis("llms.txt", proRoboty(zaklad));
+    // strojově čitelný souhrn webu pro jazykové modely a asistenty (GEO)
+    zapis("llms.txt", proRoboty(zaklad));
+  }
 
   const pocet = stranky.length + strankyAdmin.length + strankyCele.length;
   console.log(`hotovo: ${pocet} stránek (${stranky.length} web, `
     + `${strankyAdmin.length + strankyCele.length} administrace), `
-    + `${(bajtu / 1024).toFixed(0)} kB HTML → out/web`);
+    + `${(bajtu / 1024).toFixed(0)} kB HTML → out/web${VARIANTA ? "/" + VARIANTA : ""}`);
 }
 
 hlavni();
