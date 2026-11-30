@@ -29,6 +29,7 @@ ${hero(ctx, {
   // se vrátí k jedné fotce (`uvod.fotka`), nic jiného se měnit nemusí.
   kody: t.kolaz ?? [],
   pul: true,
+  znak: true,
   nadpis: t.nadpis,
   perex: t.perex,
   popisFotky: "Celoskleněné zábradlí u venkovního schodiště",
