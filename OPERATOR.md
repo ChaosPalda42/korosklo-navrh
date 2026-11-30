@@ -349,6 +349,15 @@ Přepíná se **daty, ne kódem**: `uvod.kolaz: []` + `znak: true` v
 `src/templates/web.mjs`. Brány na koláž (`tests/test_hero.py`) proto mají
 `skipif` na prázdnou koláž — sada je zelená v obou podobách.
 
+**Dopsáno týž den (Michael: „nasaď to vedle“):** větev je sloučená do
+`main` a ukázka stojí na dvou adresách. `/` má koláž z fotek, `/znacka/`
+značku. Je to **druhý build téhož zdroje**, ne druhá větev kódu:
+`VARIANTA=znacka node build.mjs` staví do `out/web/znacka/` a přepíše jen
+`uvod.kolaz` (prázdné) a `uvod.znak` (true). Pořadí je dané — hlavní build
+maže celé `out/web`, varianta musí až po něm; v `pages.yml` je to krok
+*Postavit obě adresy ukázky* až za testy. Pruh nahoře říká, na které
+podobě člověk je, a vede na tu druhou. Brána `tests/test_varianta.py`.
+
 Pozor: `znacka.webp` je rastr 303 × 337, takže přes 530 px výšky už se
 táhne. Kdyby se varianta nasazovala, chce to značku ve vektoru nebo větší
 rastr od klientky.
