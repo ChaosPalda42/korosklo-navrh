@@ -58,7 +58,7 @@ def pocty() -> dict[str, tuple[str, int]]:
             sum(1 for f in fotky if f["zdroj"] == "web"),
         ),
         "fotky od klientky": (
-            r"(\d+) fotku jste nám poslala",
+            r"(\d+) fotek jste nám poslala",
             sum(1 for f in fotky if f["zdroj"] == "od-klientky"),
         ),
         "texty služeb": (r"Texty služeb\*\* — všech (\d+|\w+),", len(nacti("sluzby.json"))),

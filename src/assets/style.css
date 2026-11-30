@@ -274,6 +274,57 @@ p:last-child { margin-bottom: 0; }
 .hero__panel p { color: var(--text-tlumený); font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); max-width: 46ch; }
 .hero__akce { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; }
 
+/* Koláž místo jedné fotky — dlaždice vedle sebe jako tabule ve výloze, spáry
+   jsou světlé jako hrany skla. Sloupce jsou vysoké a úzké schválně: fotky od
+   klientky jsou všechny na výšku z mobilu a ve vysoké dlaždici se nemusí
+   skoro ořezávat. Na užší obrazovce sloupců ubývá a přibývá řada. */
+.hero__foto--kolaz {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2px; background: var(--okraj-silný);
+}
+.hero__dilek { overflow: hidden; }
+/* Fotky jsou z různých dní a různého světla; mírné sjednocení je srovná,
+   aby koláž vypadala jako jedna výloha, ne jako nástěnka. */
+.hero__dilek img { filter: saturate(0.88) contrast(1.04); }
+/* Pod koláží smí být tma mírnější — text leží jen v levé polovině a dlaždice
+   napravo mají být vidět. */
+.hero__foto--kolaz::after {
+  background:
+    linear-gradient(to top, var(--noc) 1%, rgba(9, 13, 16, 0.62) 42%, rgba(9, 13, 16, 0.14) 78%, rgba(9, 13, 16, 0.42)),
+    linear-gradient(to right, rgba(9, 13, 16, 0.86), rgba(9, 13, 16, 0.3) 52%, transparent 74%);
+}
+@media (max-width: 64rem) {
+  .hero__foto--kolaz { grid-template-columns: repeat(3, 1fr); }
+  .hero__dilek:nth-child(n + 4) { display: none; }
+}
+@media (max-width: 40rem) {
+  .hero__foto--kolaz { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .hero__dilek:nth-child(n + 4) { display: block; }
+}
+
+/* Druhá podoba téhož: koláž nestojí pod textem, ale vedle něj. Fotky na výšku
+   se pak skoro neořezávají a text leží na čistém tmavém skle. */
+.hero--pul { background: radial-gradient(120% 90% at 8% 100%, #121a20, var(--noc) 70%); }
+.hero--pul .hero__foto--kolaz {
+  inset: 0 0 0 auto; width: clamp(20rem, 48%, 56rem);
+  grid-template-columns: repeat(2, 1fr); grid-template-rows: none;
+}
+.hero--pul .hero__foto--kolaz::after {
+  background:
+    linear-gradient(to right, var(--noc), rgba(9, 13, 16, 0.3) 18%, transparent 46%),
+    linear-gradient(to top, rgba(9, 13, 16, 0.6), transparent 42%);
+}
+.hero--pul .hero__panel { max-width: 34rem; }
+/* Vedle textu se vejdou dvě dlaždice; zbytek koláže se tu nepoužije. */
+.hero--pul .hero__dilek:nth-child(n + 3) { display: none; }
+@media (max-width: 40rem) {
+  .hero--pul .hero__foto--kolaz { inset: 0; width: auto; }
+  .hero--pul .hero__foto--kolaz::after {
+    background:
+      linear-gradient(to top, var(--noc) 1%, rgba(9, 13, 16, 0.7) 44%, rgba(9, 13, 16, 0.2) 80%, rgba(9, 13, 16, 0.45));
+  }
+}
+
 /* pás faktů pod herem */
 .fakta { display: flex; flex-wrap: wrap; gap: 0 clamp(1.5rem, 1rem + 2vw, 3rem); border-top: 1px solid var(--okraj); }
 .fakta > * { padding-block: 1.25rem; display: flex; align-items: baseline; gap: 0.6rem; }

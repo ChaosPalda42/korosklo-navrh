@@ -278,5 +278,37 @@
   "vyska": 5112,
   "orientace": "na vysku",
   "barva": "#565653"
+ },
+ "36": {
+  "kod": "36",
+  "zdroj": "od-klientky",
+  "sirka": 2250,
+  "vyska": 3000,
+  "orientace": "na vysku",
+  "barva": "#98856d"
+ },
+ "37": {
+  "kod": "37",
+  "zdroj": "od-klientky",
+  "sirka": 2250,
+  "vyska": 3000,
+  "orientace": "na vysku",
+  "barva": "#878683"
+ },
+ "38": {
+  "kod": "38",
+  "zdroj": "od-klientky",
+  "sirka": 2250,
+  "vyska": 3000,
+  "orientace": "na vysku",
+  "barva": "#6e6a5e"
+ },
+ "41": {
+  "kod": "41",
+  "zdroj": "od-klientky",
+  "sirka": 2250,
+  "vyska": 3000,
+  "orientace": "na vysku",
+  "barva": "#7d766b"
  }
 }

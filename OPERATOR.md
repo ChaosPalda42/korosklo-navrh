@@ -306,3 +306,30 @@ Otevřené: soubor nebo odkaz na video od klientky.
 
 Michael: *„Stačí Realizace.“* Místo pro video zůstává jen na stránce
 *Realizace*, na *Pro designéry a firmy* se nepřidává.
+
+## 30. 11. 2026 — nová úvodní obrazovka z fotek od klientky
+
+Klientce se nelíbilo hero s její fotkou venkovního schodiště a poslala
+balík 54 fotek z realizací (složky *Archiv 2/3/4* v zásilce byly přesné
+kopie, unikátních je 54). Roztřídily je lokální modely, na obrazovku šly
+jen počty a kategorie.
+
+Dvě věci, které z toho vypadly a platí dál:
+
+- **Všech 54 fotek je na výšku, z mobilu.** HEIC si rotaci nese v kontejneru,
+  ne v EXIF tagu 274; `sips -s format jpeg` ji zahodí a fotka vyjede otočená
+  o 90°. Při dalším importu z HEIC se orientace bere z `mdls
+  -name kMDItemPixelWidth/Height` a dorovnává `magick -rotate 90`.
+- **Fotka na výšku přes celou šířku hera je pruh přes střed.** Proto je koláž
+  *vedle* textu (`hero--pul`), ne pod ním. Rozhodnutí drží
+  `tests/test_hero.py::test_kolaz_stoji_vedle_textu`; prázdné `uvod.kolaz`
+  vrátí hero k jedné fotce.
+
+Do ukázky šly čtyři fotky (kódy 36–38, 41), vidět jsou první dvě. Zdrojům
+se maže EXIF už při převodu (`magick -strip`).
+
+Video z montáže v zásilce je zmenšená kopie z chatu: 464 × 832, 60 fps,
+28 s. Na web nestačí, požádáno o originál. Místo pro video na *Realizacích*
+zůstává držené.
+
+Pro klientku sepsáno v `data/demo/ZMENY-PODLE-FOTEK-30-11.md`.

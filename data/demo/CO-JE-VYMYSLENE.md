@@ -7,9 +7,10 @@ a jak by se v tom pracovalo, ne o skutečné zákazníky.
 ## Skutečné (z dnešního webu korosklo.cz)
 
 - **Fotky realizací** — 34 fotek je z galerie `korosklo.cz/nase-prace/`.
-- **Fotka na úvodní stránce** — 1 fotku jste nám poslala e-mailem 28. 11. 2026
-  (venkovní schodiště se skleněným zábradlím). Metadata fotky jsme smazali,
-  takže v ní nezůstalo místo ani čas pořízení.
+- **Fotky od vás** — 5 fotek jste nám poslala: jednu e-mailem 28. 11. 2026
+  (venkovní schodiště se skleněným zábradlím) a čtyři 30. 11. 2026 z balíku
+  vašich fotek z realizací — ty jsou v koláži na úvodní stránce. Metadata
+  jsme všem smazali, takže v nich nezůstalo místo ani čas pořízení.
 - **Texty služeb** — všech jedenáct, doslova.
 - **Text „o nás“** — pět odstavců, doslova z `korosklo.cz/o-nas/`.
 - **Údaje firmy** — KORO-SKLO s.r.o., IČ 64357783, DIČ CZ64357783,

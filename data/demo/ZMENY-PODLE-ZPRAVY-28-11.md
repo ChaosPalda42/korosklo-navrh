@@ -11,6 +11,10 @@ skleněným zábradlím** z přílohy. Ořízli jsme ji tak, aby bylo vidět skl
 kování i madlo; celá fotka nám zůstala uložená, takže se dá kdykoli
 oříznout jinak. Metadata (místo a čas pořízení) jsme z ní smazali.
 
+*Pozn. k 30. 11.: úvodní obrazovku jsme podle vaší další zprávy předělali
+na koláž z vašich fotek — viz `ZMENY-PODLE-FOTEK-30-11.md`. Tahle fotka
+zůstává uložená jako záloha.*
+
 Pergola zmizela i z výběru služeb a realizací na úvodní stránce. V seznamu
 služeb a v galerii realizací zůstává — jen už není to první, co návštěvník
 uvidí.

@@ -24,6 +24,11 @@ export function uvod(ctx) {
   const telo = `
 ${hero(ctx, {
   kod: t.fotka,
+  // Fotky od klientky jsou z mobilu a žádná z nich neunese celou úvodní
+  // obrazovku sama. Koláž je proto výchozí stav: prázdné pole `uvod.kolaz`
+  // se vrátí k jedné fotce (`uvod.fotka`), nic jiného se měnit nemusí.
+  kody: t.kolaz ?? [],
+  pul: true,
   nadpis: t.nadpis,
   perex: t.perex,
   popisFotky: "Celoskleněné zábradlí u venkovního schodiště",

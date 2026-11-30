@@ -4,12 +4,25 @@ import { h, odkaz, koren } from "../lib/cesty.mjs";
 import { fotkaKarta, fotkaPlna, fotkaHero } from "../lib/obrazky.mjs";
 import { rozpoznej } from "../lib/video.mjs";
 
-/** Hero s fotkou na pozadí a skleněným panelem. */
-export function hero(ctx, { kod, nadpis, perex, akce = [], kratky = false, popisFotky = "" }) {
+/** Hero se skleněným panelem. Na pozadí je buď jedna fotka (`kod`), nebo
+ *  koláž z několika (`kody`) — dlaždice posazené vedle sebe jako tabule ve
+ *  výloze. Koláž unese i fotky z mobilu: žádná nenese stránku sama.
+ *
+ *  `pul` koláž přesune vedle textu místo pod něj. Fotky od klientky jsou
+ *  všechny na výšku a ve vysoké dlaždici vedle textu se skoro neořezávají;
+ *  pod textem by se z nich viděl jen pruh přes střed. Hlídá to
+ *  `tests/test_hero.py`. */
+export function hero(ctx, { kod, kody = [], nadpis, perex, akce = [], kratky = false, pul = false, popisFotky = "" }) {
   const s = ctx.stranka;
+  const pozadi = kody.length
+    ? `<div class="hero__foto hero__foto--kolaz">${kody.map((k) =>
+        // Plná fotka, ne ořez z karty: dlaždice je vysoká a ořez 3:2 by z fotky
+        // na výšku nechal jen pruh přes střed. Ořezat si ji smí až CSS.
+        `<div class="hero__dilek">${fotkaPlna(s, k, "", ctx.fotky, { sizes: "(max-width: 40rem) 50vw, 25vw", lazy: false })}</div>`).join("")}</div>`
+    : kod ? `<div class="hero__foto">${fotkaHero(s, kod, popisFotky)}</div>` : "";
   return `
-<section class="hero${kratky ? " hero--kratky" : ""}">
-  ${kod ? `<div class="hero__foto">${fotkaHero(s, kod, popisFotky)}</div>` : ""}
+<section class="hero${kratky ? " hero--kratky" : ""}${kody.length && pul ? " hero--pul" : ""}">
+  ${pozadi}
   <div class="obal hero__obsah">
     <div class="tabule odlesk hero__panel">
       <h1>${h(nadpis)}</h1>
